@@ -1,0 +1,149 @@
+{
+  "model": "xgboost",
+  "reference": {
+    "start": "2012-10-01",
+    "end": "2012-11-30"
+  },
+  "method": "shap",
+  "reference_eligible_hours": 1361,
+  "max_abs_numerical_adjustment": 0.0006949007511138916,
+  "importance": [
+    {
+      "feature": "lag_1",
+      "mean_abs_contribution": 105.3523226978256
+    },
+    {
+      "feature": "lag_168",
+      "mean_abs_contribution": 34.168015611988224
+    },
+    {
+      "feature": "lag_24",
+      "mean_abs_contribution": 17.287106988514985
+    },
+    {
+      "feature": "hour_cos",
+      "mean_abs_contribution": 12.223949678281896
+    },
+    {
+      "feature": "hour",
+      "mean_abs_contribution": 11.494153863815406
+    },
+    {
+      "feature": "hour_sin",
+      "mean_abs_contribution": 9.47768576208346
+    },
+    {
+      "feature": "rolling_max_3",
+      "mean_abs_contribution": 5.836266774010847
+    },
+    {
+      "feature": "weathersit_lag_1",
+      "mean_abs_contribution": 5.298560711767998
+    },
+    {
+      "feature": "rolling_std_3",
+      "mean_abs_contribution": 4.981472145081042
+    },
+    {
+      "feature": "lag_2",
+      "mean_abs_contribution": 4.625019195762041
+    },
+    {
+      "feature": "lag_3",
+      "mean_abs_contribution": 3.2150284025806477
+    },
+    {
+      "feature": "rolling_max_24",
+      "mean_abs_contribution": 2.98622164511841
+    },
+    {
+      "feature": "rolling_min_3",
+      "mean_abs_contribution": 2.912273541918985
+    },
+    {
+      "feature": "working_day",
+      "mean_abs_contribution": 2.678719613941976
+    },
+    {
+      "feature": "weekday",
+      "mean_abs_contribution": 2.0214351746989285
+    },
+    {
+      "feature": "temp_lag_1",
+      "mean_abs_contribution": 1.959686829833571
+    },
+    {
+      "feature": "lag_48",
+      "mean_abs_contribution": 1.8631491252805554
+    },
+    {
+      "feature": "rolling_mean_3",
+      "mean_abs_contribution": 1.8362842324024926
+    },
+    {
+      "feature": "rolling_max_168",
+      "mean_abs_contribution": 1.7858903563475683
+    },
+    {
+      "feature": "rolling_std_168",
+      "mean_abs_contribution": 1.4371715893859112
+    },
+    {
+      "feature": "hum_lag_1",
+      "mean_abs_contribution": 1.3681038115409658
+    },
+    {
+      "feature": "atemp_lag_1",
+      "mean_abs_contribution": 1.28743926082152
+    },
+    {
+      "feature": "weekday_sin",
+      "mean_abs_contribution": 1.0918169809672311
+    },
+    {
+      "feature": "windspeed_lag_1",
+      "mean_abs_contribution": 0.9043019729620907
+    },
+    {
+      "feature": "rolling_std_24",
+      "mean_abs_contribution": 0.8428989095773485
+    },
+    {
+      "feature": "rolling_mean_24",
+      "mean_abs_contribution": 0.6986012258371892
+    },
+    {
+      "feature": "month",
+      "mean_abs_contribution": 0.6401561316065791
+    },
+    {
+      "feature": "rolling_mean_168",
+      "mean_abs_contribution": 0.5648388230766346
+    },
+    {
+      "feature": "rolling_min_24",
+      "mean_abs_contribution": 0.4073157003988825
+    },
+    {
+      "feature": "weekday_cos",
+      "mean_abs_contribution": 0.288280014919605
+    },
+    {
+      "feature": "rolling_min_168",
+      "mean_abs_contribution": 0.15944726231666115
+    },
+    {
+      "feature": "holiday",
+      "mean_abs_contribution": 0.10884221548951324
+    },
+    {
+      "feature": "season",
+      "mean_abs_contribution": 0.09607615053592258
+    },
+    {
+      "feature": "weekend",
+      "mean_abs_contribution": 0.07874408532670493
+    }
+  ],
+  "version": "bf-v1-7919e7570637"
+}

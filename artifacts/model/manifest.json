@@ -1,0 +1,661 @@
+{
+  "schema_version": 1,
+  "version": "bf-v1-7919e7570637",
+  "champion": "xgboost",
+  "params": {
+    "estimator": {
+      "objective": "reg:squarederror",
+      "base_score": null,
+      "booster": null,
+      "callbacks": null,
+      "colsample_bylevel": null,
+      "colsample_bynode": null,
+      "colsample_bytree": 0.8,
+      "device": "cpu",
+      "early_stopping_rounds": null,
+      "enable_categorical": false,
+      "eval_metric": null,
+      "feature_types": null,
+      "feature_weights": null,
+      "gamma": null,
+      "grow_policy": null,
+      "importance_type": null,
+      "interaction_constraints": null,
+      "learning_rate": 0.03,
+      "max_bin": null,
+      "max_cat_threshold": null,
+      "max_cat_to_onehot": null,
+      "max_delta_step": null,
+      "max_depth": 7,
+      "max_leaves": null,
+      "min_child_weight": null,
+      "missing": "NaN",
+      "monotone_constraints": null,
+      "multi_strategy": null,
+      "n_estimators": 250,
+      "n_jobs": 1,
+      "num_parallel_tree": null,
+      "random_state": 42,
+      "reg_alpha": null,
+      "reg_lambda": null,
+      "sampling_method": null,
+      "scale_pos_weight": null,
+      "subsample": 0.8,
+      "tree_method": "hist",
+      "validate_parameters": null,
+      "verbosity": null
+    },
+    "booster": {
+      "learner": {
+        "generic_param": {
+          "device": "cpu",
+          "fail_on_invalid_gpu_id": "0",
+          "n_jobs": "1",
+          "nthread": "1",
+          "random_state": "42",
+          "seed": "42",
+          "seed_per_iteration": "0",
+          "validate_parameters": "1"
+        },
+        "gradient_booster": {
+          "gbtree_model_param": {
+            "num_parallel_tree": "1",
+            "num_trees": "250"
+          },
+          "gbtree_train_param": {
+            "process_type": "default",
+            "tree_method": "hist",
+            "updater": "grow_quantile_histmaker",
+            "updater_seq": "grow_quantile_histmaker"
+          },
+          "name": "gbtree",
+          "specified_updater": false,
+          "tree_train_param": {
+            "alpha": "0",
+            "cache_opt": "1",
+            "colsample_bylevel": "1",
+            "colsample_bynode": "1",
+            "colsample_bytree": "0.800000012",
+            "eta": "0.0299999993",
+            "gamma": "0",
+            "grow_policy": "depthwise",
+            "interaction_constraints": "",
+            "lambda": "1",
+            "learning_rate": "0.0299999993",
+            "max_bin": "256",
+            "max_cat_threshold": "64",
+            "max_cat_to_onehot": "4",
+            "max_delta_step": "0",
+            "max_depth": "7",
+            "max_leaves": "0",
+            "min_child_weight": "1",
+            "min_split_loss": "0",
+            "monotone_constraints": "()",
+            "refresh_leaf": "1",
+            "reg_alpha": "0",
+            "reg_lambda": "1",
+            "sampling_method": "uniform",
+            "sketch_ratio": "2",
+            "sparse_threshold": "0.20000000000000001",
+            "subsample": "0.800000012"
+          },
+          "updater": [
+            {
+              "hist_train_param": {
+                "debug_synchronize": "0",
+                "extmem_single_page": "0",
+                "max_cached_hist_node": "18446744073709551615"
+              },
+              "name": "grow_quantile_histmaker"
+            }
+          ]
+        },
+        "learner_model_param": {
+          "base_score": "[1.91767E2]",
+          "boost_from_average": "1",
+          "num_class": "0",
+          "num_feature": "34",
+          "num_target": "1"
+        },
+        "learner_train_param": {
+          "booster": "gbtree",
+          "disable_default_eval_metric": "0",
+          "multi_strategy": "one_output_per_tree",
+          "objective": "reg:squarederror"
+        },
+        "metrics": [
+          {
+            "name": "rmse"
+          }
+        ],
+        "objective": {
+          "name": "reg:squarederror",
+          "reg_loss_param": {
+            "scale_pos_weight": "1"
+          }
+        }
+      },
+      "version": [
+        3,
+        1,
+        3
+      ]
+    }
+  },
+  "seed": 42,
+  "preprocessing": {
+    "ridge": {
+      "median_and_standard_scale": [
+        "hour_sin",
+        "hour_cos",
+        "weekday_sin",
+        "weekday_cos",
+        "lag_1",
+        "lag_2",
+        "lag_3",
+        "lag_24",
+        "lag_48",
+        "lag_168",
+        "rolling_mean_3",
+        "rolling_std_3",
+        "rolling_min_3",
+        "rolling_max_3",
+        "rolling_mean_24",
+        "rolling_std_24",
+        "rolling_min_24",
+        "rolling_max_24",
+        "rolling_mean_168",
+        "rolling_std_168",
+        "rolling_min_168",
+        "rolling_max_168",
+        "temp_lag_1",
+        "atemp_lag_1",
+        "hum_lag_1",
+        "windspeed_lag_1"
+      ],
+      "most_frequent_and_one_hot": [
+        "hour",
+        "weekday",
+        "month",
+        "season",
+        "weathersit_lag_1"
+      ],
+      "unknown_category": "ignore",
+      "passthrough": [
+        "holiday",
+        "working_day",
+        "weekend"
+      ],
+      "missing_indicators": [
+        "lag_1",
+        "lag_2",
+        "lag_3",
+        "lag_24",
+        "lag_48",
+        "lag_168",
+        "rolling_mean_3",
+        "rolling_std_3",
+        "rolling_min_3",
+        "rolling_max_3",
+        "rolling_mean_24",
+        "rolling_std_24",
+        "rolling_min_24",
+        "rolling_max_24",
+        "rolling_mean_168",
+        "rolling_std_168",
+        "rolling_min_168",
+        "rolling_max_168",
+        "temp_lag_1",
+        "atemp_lag_1",
+        "hum_lag_1",
+        "windspeed_lag_1",
+        "weathersit_lag_1"
+      ]
+    },
+    "random_forest": {
+      "median": [
+        "lag_1",
+        "lag_2",
+        "lag_3",
+        "lag_24",
+        "lag_48",
+        "lag_168",
+        "rolling_mean_3",
+        "rolling_std_3",
+        "rolling_min_3",
+        "rolling_max_3",
+        "rolling_mean_24",
+        "rolling_std_24",
+        "rolling_min_24",
+        "rolling_max_24",
+        "rolling_mean_168",
+        "rolling_std_168",
+        "rolling_min_168",
+        "rolling_max_168",
+        "temp_lag_1",
+        "atemp_lag_1",
+        "hum_lag_1",
+        "windspeed_lag_1"
+      ],
+      "most_frequent": [
+        "weathersit_lag_1"
+      ],
+      "passthrough": [
+        "hour",
+        "weekday",
+        "month",
+        "season",
+        "holiday",
+        "working_day",
+        "weekend",
+        "hour_sin",
+        "hour_cos",
+        "weekday_sin",
+        "weekday_cos"
+      ],
+      "missing_indicators": [
+        "lag_1",
+        "lag_2",
+        "lag_3",
+        "lag_24",
+        "lag_48",
+        "lag_168",
+        "rolling_mean_3",
+        "rolling_std_3",
+        "rolling_min_3",
+        "rolling_max_3",
+        "rolling_mean_24",
+        "rolling_std_24",
+        "rolling_min_24",
+        "rolling_max_24",
+        "rolling_mean_168",
+        "rolling_std_168",
+        "rolling_min_168",
+        "rolling_max_168",
+        "temp_lag_1",
+        "atemp_lag_1",
+        "hum_lag_1",
+        "windspeed_lag_1",
+        "weathersit_lag_1"
+      ]
+    },
+    "xgboost": {
+      "passthrough": [
+        "hour",
+        "weekday",
+        "month",
+        "season",
+        "holiday",
+        "working_day",
+        "weekend",
+        "hour_sin",
+        "hour_cos",
+        "weekday_sin",
+        "weekday_cos",
+        "lag_1",
+        "lag_2",
+        "lag_3",
+        "lag_24",
+        "lag_48",
+        "lag_168",
+        "rolling_mean_3",
+        "rolling_std_3",
+        "rolling_min_3",
+        "rolling_max_3",
+        "rolling_mean_24",
+        "rolling_std_24",
+        "rolling_min_24",
+        "rolling_max_24",
+        "rolling_mean_168",
+        "rolling_std_168",
+        "rolling_min_168",
+        "rolling_max_168",
+        "temp_lag_1",
+        "atemp_lag_1",
+        "hum_lag_1",
+        "windspeed_lag_1",
+        "weathersit_lag_1"
+      ],
+      "native_missing_values": true
+    }
+  },
+  "features": {
+    "columns": [
+      {
+        "name": "hour",
+        "dtype": "float64"
+      },
+      {
+        "name": "weekday",
+        "dtype": "float64"
+      },
+      {
+        "name": "month",
+        "dtype": "float64"
+      },
+      {
+        "name": "season",
+        "dtype": "float64"
+      },
+      {
+        "name": "holiday",
+        "dtype": "float64"
+      },
+      {
+        "name": "working_day",
+        "dtype": "float64"
+      },
+      {
+        "name": "weekend",
+        "dtype": "float64"
+      },
+      {
+        "name": "hour_sin",
+        "dtype": "float64"
+      },
+      {
+        "name": "hour_cos",
+        "dtype": "float64"
+      },
+      {
+        "name": "weekday_sin",
+        "dtype": "float64"
+      },
+      {
+        "name": "weekday_cos",
+        "dtype": "float64"
+      },
+      {
+        "name": "lag_1",
+        "dtype": "float64"
+      },
+      {
+        "name": "lag_2",
+        "dtype": "float64"
+      },
+      {
+        "name": "lag_3",
+        "dtype": "float64"
+      },
+      {
+        "name": "lag_24",
+        "dtype": "float64"
+      },
+      {
+        "name": "lag_48",
+        "dtype": "float64"
+      },
+      {
+        "name": "lag_168",
+        "dtype": "float64"
+      },
+      {
+        "name": "rolling_mean_3",
+        "dtype": "float64"
+      },
+      {
+        "name": "rolling_std_3",
+        "dtype": "float64"
+      },
+      {
+        "name": "rolling_min_3",
+        "dtype": "float64"
+      },
+      {
+        "name": "rolling_max_3",
+        "dtype": "float64"
+      },
+      {
+        "name": "rolling_mean_24",
+        "dtype": "float64"
+      },
+      {
+        "name": "rolling_std_24",
+        "dtype": "float64"
+      },
+      {
+        "name": "rolling_min_24",
+        "dtype": "float64"
+      },
+      {
+        "name": "rolling_max_24",
+        "dtype": "float64"
+      },
+      {
+        "name": "rolling_mean_168",
+        "dtype": "float64"
+      },
+      {
+        "name": "rolling_std_168",
+        "dtype": "float64"
+      },
+      {
+        "name": "rolling_min_168",
+        "dtype": "float64"
+      },
+      {
+        "name": "rolling_max_168",
+        "dtype": "float64"
+      },
+      {
+        "name": "temp_lag_1",
+        "dtype": "float64"
+      },
+      {
+        "name": "atemp_lag_1",
+        "dtype": "float64"
+      },
+      {
+        "name": "hum_lag_1",
+        "dtype": "float64"
+      },
+      {
+        "name": "windspeed_lag_1",
+        "dtype": "float64"
+      },
+      {
+        "name": "weathersit_lag_1",
+        "dtype": "float64"
+      }
+    ],
+    "demand_lags_hours": [
+      1,
+      2,
+      3,
+      24,
+      48,
+      168
+    ],
+    "rolling_minimum_observed": {
+      "3": 3,
+      "24": 18,
+      "168": 126
+    },
+    "rolling_std_ddof": 1,
+    "weather_lag_hours": 1,
+    "calendar_weekday": "Monday=0"
+  },
+  "splits": {
+    "partitions": {
+      "train": {
+        "start": "2011-01-01T00:00:00",
+        "end_exclusive": "2012-10-01T00:00:00"
+      },
+      "validation": {
+        "start": "2012-10-01T00:00:00",
+        "end_exclusive": "2012-12-01T00:00:00"
+      },
+      "test": {
+        "start": "2012-12-01T00:00:00",
+        "end_exclusive": "2013-01-01T00:00:00"
+      }
+    },
+    "folds": [
+      {
+        "fold": 1,
+        "fit_start": "2011-01-01T00:00:00",
+        "fit_end_exclusive": "2012-04-01T00:00:00",
+        "score_start": "2012-04-01T00:00:00",
+        "score_end_exclusive": "2012-06-01T00:00:00"
+      },
+      {
+        "fold": 2,
+        "fit_start": "2011-01-01T00:00:00",
+        "fit_end_exclusive": "2012-06-01T00:00:00",
+        "score_start": "2012-06-01T00:00:00",
+        "score_end_exclusive": "2012-08-01T00:00:00"
+      },
+      {
+        "fold": 3,
+        "fit_start": "2011-01-01T00:00:00",
+        "fit_end_exclusive": "2012-08-01T00:00:00",
+        "score_start": "2012-08-01T00:00:00",
+        "score_end_exclusive": "2012-10-01T00:00:00"
+      }
+    ],
+    "eligibility": {
+      "fit_warmup_hours": 168,
+      "required_lags_hours": [
+        1,
+        24,
+        168
+      ],
+      "exclusion_order": [
+        "missing_target",
+        "missing_required_lag"
+      ],
+      "coverage_denominator": "grid_hours"
+    }
+  },
+  "data_columns": [
+    "instant",
+    "dteday",
+    "season",
+    "yr",
+    "mnth",
+    "hr",
+    "holiday",
+    "weekday",
+    "workingday",
+    "weathersit",
+    "temp",
+    "atemp",
+    "hum",
+    "windspeed",
+    "casual",
+    "registered",
+    "cnt"
+  ],
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.6.0",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.7.1",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.6.0",
+    "xgboost-cpu": "3.1.3",
+    "shap": "0.54.1",
+    "slicer": "0.0.8",
+    "tqdm": "4.70.2",
+    "cloudpickle": "3.1.3",
+    "packaging": "26.4"
+  },
+  "created_at": "2026-12-28T21:05:00Z",
+  "data_sha256": "e03de4ee4ef4dc376ac6e04bf829673c6269e8eba5c60fa121640fa2f829504f",
+  "selection_sha256": "1e49735bfbfc19b38ca4b9158a0222872849401337feec64868d3c0473170991",
+  "model_sha256": "bf87cd93a196bb1fedf93272c4f3753e953a69dceea204deb5015e293150c884",
+  "source": {
+    "git_commit": null,
+    "files": [
+      {
+        "path": "ml/artifacts.py",
+        "sha256": "c9e17c521313c5b8fc6219d08befc589aed93b0882a6609575d5b9421816a354"
+      },
+      {
+        "path": "ml/calendar.py",
+        "sha256": "80a8f79be9070f5288b14bf583fbf8e16d052fd06acca9420bde0879c6a98eb5"
+      },
+      {
+        "path": "ml/data.py",
+        "sha256": "9c658cfe51d259e0c10692c96c4e07f3527fc93ce7b604d51f263cf8c14a5bc2"
+      },
+      {
+        "path": "ml/evaluation.py",
+        "sha256": "b5324dac86edce07ba6c9daeb42571e1632f12ac08ec7695e5d8a64da4dc1e5b"
+      },
+      {
+        "path": "ml/explain.py",
+        "sha256": "4c9e1f5f85327436d8deb6a331e3c042d17e4b95c3001b7ec3c2e888882935f5"
+      },
+      {
+        "path": "ml/features.py",
+        "sha256": "c667d17161e3fa30f31e4345cc6b2350e56456575890a7e0da5b0f15a9e7cd6d"
+      },
+      {
+        "path": "ml/metrics.py",
+        "sha256": "b49cc1edf584ce692b5811a29e832eb7ca02a6356d1cdaefa241169c0966a22c"
+      },
+      {
+        "path": "ml/models.py",
+        "sha256": "6856ee84e6f0966a8b50dc79b065b6f24ce68dd7c256f45b6055384c814fe20e"
+      },
+      {
+        "path": "ml/plots.py",
+        "sha256": "c3ae2fc7d988e55aeb8f32994bc2d5d89add487bd546f9a8f0ad622c56258f1f"
+      },
+      {
+        "path": "ml/report_checks.py",
+        "sha256": "8083f5b87987638aad576bfc8da4b9064a9e63d858efb078cfb96d03b2228ce2"
+      },
+      {
+        "path": "ml/selection.py",
+        "sha256": "44cb9a175ac11e10dc17dcf818c97a5b2105bf2e6f82f1f7bb6e43c56cce24ad"
+      },
+      {
+        "path": "ml/splits.py",
+        "sha256": "a1d6d4e889dd8a791213081992bf583f2148d5c2fa43f0a0804f3ce62946d08f"
+      },
+      {
+        "path": "pyproject.toml",
+        "sha256": "d0d0f5f4b535174fdf3943591c9e5cf0fc40bc552ae139e30f308357bb6ebec9"
+      },
+      {
+        "path": "requirements-shap.txt",
+        "sha256": "a2b750d03ae3e8413a8c365a8a98fd1b79267d5cfa3c9e79273fc73388d85d00"
+      },
+      {
+        "path": "scripts/final_evaluation.py",
+        "sha256": "ea5673c04695244ffc707dc7c8232bf1a28bbb0c498e02bdd5726260c6975f17"
+      },
+      {
+        "path": "scripts/select_models.py",
+        "sha256": "d5a97c6bbcdd784dc2a4a8b328dee9398301355bc014b0f2eb02d8aa7ed0f4cf"
+      },
+      {
+        "path": "uv.lock",
+        "sha256": "9aab2821346e1517641fb88415f696680dfa0793ea6ed36c02146cec71d95683"
+      }
+    ]
+  },
+  "files": {
+    "model/model.joblib": "bf87cd93a196bb1fedf93272c4f3753e953a69dceea204deb5015e293150c884",
+    "reports/data_audit.json": "f3cca157c82fdabc2495801ca5a818ad2685a0f073a6f2a09a64ea0df3968785",
+    "reports/evaluation_run.json": "7d333b12f1427a68b9278fba13d794948ef543570abba4ab92b1a4e340f913f7",
+    "reports/global_importance.json": "f0c5674dc630525dd7cd952080c75e7656f5a4d13ae4a9619a2b54602fae7cd8",
+    "reports/local_explanations.json": "fae64a524d56392132809dac35738a0dc7d8fc3bfef1f7e858469adec939eed1",
+    "reports/metrics.json": "c982182317f82ae5f2fda733096cdec9a1950c1a571a42b2cc41bab96e55889d",
+    "reports/plots/global-importance.png": "839c53629b5f0375a534658ffbc8005754873d228da418e544a928f980484d2f",
+    "reports/plots/holdout-errors.png": "ccef996f541c5aa599aa1a7dc6a4be8a8e42478024755a76fa074d6384c47a15",
+    "reports/plots/holdout-timeline.png": "161136a42151a55afc175c173207dd2263f64917f0179782f9ea1b36b9b9aef2",
+    "reports/plots/split-comparison.png": "9af7315772a72975cd86221ac41926d8b17fe95bd87542134757929b25f6ab20",
+    "reports/predictions.csv": "297a0bf743c3add4a8f0d14b30522078769e8489cfd26616686a15fb95bce20f",
+    "reports/scoring_index.csv": "df39b0cd0d8c0a38c5b169b1b933c71be9e2c5f8293e4950a36a0b8f1580dc6a",
+    "reports/selection.json": "1e49735bfbfc19b38ca4b9158a0222872849401337feec64868d3c0473170991",
+    "reports/test_predictions.csv": "ecfd208553b86128decc161a4c556f01886a120203c5a3c80008b9a620479e51",
+    "reports/test_scoring_index.csv": "b12ef7fe434e77ca03761be96bd5ee04ca3d6901341a991e6729c87f6f941281",
+    "reports/trials.json": "e1eaab0d8320898a97f30be1908335a67a786eebc65074d723d7dca3137d0eb8",
+    "reports/validation_metrics.json": "24a28611c54942d2580c6c73b9f18364c69fc243c68770ed7c2bc223c204e9c4",
+    "reports/validation_predictions.csv": "6e5dbd57e11525e2b2c9a81c9e113b858b7a479023308685cf5d5aa379e72d8a"
+  }
+}

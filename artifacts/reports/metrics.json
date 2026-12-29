@@ -1,0 +1,2727 @@
+{
+  "champion": "xgboost",
+  "refit_rows": 16476,
+  "train": {
+    "start": "2011-01-01",
+    "end": "2012-09-30"
+  },
+  "validation": {
+    "start": "2012-10-01",
+    "end": "2012-11-30"
+  },
+  "test": {
+    "start": "2012-12-01",
+    "end": "2012-12-31"
+  },
+  "peak_cutoff": 441.0,
+  "demand_cutoffs": [
+    39.0,
+    138.0,
+    275.0,
+    441.0
+  ],
+  "coverage": [
+    {
+      "split": "validation",
+      "grid_hours": 1464,
+      "observed_hours": 1426,
+      "eligible_hours": 1361,
+      "excluded_target": 38,
+      "excluded_lag": 65,
+      "coverage": 0.9296448087431693
+    },
+    {
+      "split": "test",
+      "grid_hours": 744,
+      "observed_hours": 742,
+      "eligible_hours": 737,
+      "excluded_target": 2,
+      "excluded_lag": 5,
+      "coverage": 0.9905913978494624
+    }
+  ],
+  "benchmarks": [
+    {
+      "split": "validation",
+      "model": "persistence",
+      "mae": 86.78839088905217,
+      "rmse": 130.305189159228,
+      "r2": 0.6299317395634652,
+      "wape": 0.3465455174902522,
+      "improvement_vs_weekly": -0.21122846595570133,
+      "peak_mae": 169.092,
+      "undefined_reasons": {}
+    },
+    {
+      "split": "validation",
+      "model": "daily_naive",
+      "mae": 83.72299779573842,
+      "rmse": 136.92663368567423,
+      "r2": 0.5913662067682577,
+      "wape": 0.3343054214941015,
+      "improvement_vs_weekly": -0.1684474979491385,
+      "peak_mae": 146.292,
+      "undefined_reasons": {}
+    },
+    {
+      "split": "validation",
+      "model": "weekly_naive",
+      "mae": 71.65319617927994,
+      "rmse": 116.4455074645222,
+      "r2": 0.7044684222646811,
+      "wape": 0.2861107769761799,
+      "improvement_vs_weekly": 0.0,
+      "peak_mae": 115.068,
+      "undefined_reasons": {}
+    },
+    {
+      "split": "validation",
+      "model": "ridge",
+      "mae": 46.5470945376961,
+      "rmse": 68.01627975661965,
+      "r2": 0.8991713007780879,
+      "wape": 0.18586226566701303,
+      "improvement_vs_weekly": 0.35038355551882294,
+      "peak_mae": 78.8917222474377,
+      "undefined_reasons": {}
+    },
+    {
+      "split": "validation",
+      "model": "random_forest",
+      "mae": 31.688281867358203,
+      "rmse": 51.192143600660195,
+      "r2": 0.9428830448653385,
+      "wape": 0.12653111695709368,
+      "improvement_vs_weekly": 0.5577548028971031,
+      "peak_mae": 56.64309482963894,
+      "undefined_reasons": {}
+    },
+    {
+      "split": "validation",
+      "model": "xgboost",
+      "mae": 29.050030124835633,
+      "rmse": 45.40157775402256,
+      "r2": 0.9550737357477678,
+      "wape": 0.11599659377932414,
+      "improvement_vs_weekly": 0.5945745385572058,
+      "peak_mae": 50.289427856445315,
+      "undefined_reasons": {}
+    },
+    {
+      "split": "test",
+      "model": "persistence",
+      "mae": 58.92672998643148,
+      "rmse": 97.94078597635519,
+      "r2": 0.646763467471531,
+      "wape": 0.3510946190660975,
+      "improvement_vs_weekly": 0.10316985028394426,
+      "peak_mae": 159.3548387096774,
+      "undefined_reasons": {}
+    },
+    {
+      "split": "test",
+      "model": "daily_naive",
+      "mae": 60.544097693351425,
+      "rmse": 102.6353492972725,
+      "r2": 0.6120887522152234,
+      "wape": 0.36073114732893546,
+      "improvement_vs_weekly": 0.0785544656685597,
+      "peak_mae": 144.1290322580645,
+      "undefined_reasons": {}
+    },
+    {
+      "split": "test",
+      "model": "weekly_naive",
+      "mae": 65.7055630936228,
+      "rmse": 111.8523753302919,
+      "r2": 0.5392886985714147,
+      "wape": 0.39148396067779073,
+      "improvement_vs_weekly": 0.0,
+      "peak_mae": 110.87096774193549,
+      "undefined_reasons": {}
+    },
+    {
+      "split": "test",
+      "model": "ridge",
+      "mae": 36.57046631846337,
+      "rmse": 54.626916568808824,
+      "r2": 0.8901116081499405,
+      "wape": 0.21789252422638972,
+      "improvement_vs_weekly": 0.44341902577785236,
+      "peak_mae": 68.8104616184891,
+      "undefined_reasons": {}
+    },
+    {
+      "split": "test",
+      "model": "random_forest",
+      "mae": 21.706606266769462,
+      "rmse": 33.76771798411054,
+      "r2": 0.958010387449742,
+      "wape": 0.12933133503596797,
+      "improvement_vs_weekly": 0.6696382278036326,
+      "peak_mae": 48.6199886875316,
+      "undefined_reasons": {}
+    },
+    {
+      "split": "test",
+      "model": "xgboost",
+      "mae": 20.43203589593135,
+      "rmse": 31.196268146516697,
+      "r2": 0.9641620026991711,
+      "wape": 0.12173724659893129,
+      "improvement_vs_weekly": 0.6890364387134454,
+      "peak_mae": 46.67076553836946,
+      "undefined_reasons": {}
+    }
+  ],
+  "segments": {
+    "validation": {
+      "persistence": [
+        {
+          "group": "hour",
+          "bin": "0",
+          "count": 58,
+          "mae": 48.3448275862069
+        },
+        {
+          "group": "hour",
+          "bin": "1",
+          "count": 56,
+          "mae": 29.285714285714285
+        },
+        {
+          "group": "hour",
+          "bin": "2",
+          "count": 56,
+          "mae": 19.178571428571427
+        },
+        {
+          "group": "hour",
+          "bin": "3",
+          "count": 51,
+          "mae": 16.07843137254902
+        },
+        {
+          "group": "hour",
+          "bin": "4",
+          "count": 54,
+          "mae": 8.074074074074074
+        },
+        {
+          "group": "hour",
+          "bin": "5",
+          "count": 56,
+          "mae": 21.285714285714285
+        },
+        {
+          "group": "hour",
+          "bin": "6",
+          "count": 56,
+          "mae": 71.08928571428571
+        },
+        {
+          "group": "hour",
+          "bin": "7",
+          "count": 56,
+          "mae": 183.55357142857142
+        },
+        {
+          "group": "hour",
+          "bin": "8",
+          "count": 56,
+          "mae": 219.57142857142858
+        },
+        {
+          "group": "hour",
+          "bin": "9",
+          "count": 56,
+          "mae": 258.25
+        },
+        {
+          "group": "hour",
+          "bin": "10",
+          "count": 56,
+          "mae": 136.0
+        },
+        {
+          "group": "hour",
+          "bin": "11",
+          "count": 56,
+          "mae": 53.80357142857143
+        },
+        {
+          "group": "hour",
+          "bin": "12",
+          "count": 56,
+          "mae": 71.19642857142857
+        },
+        {
+          "group": "hour",
+          "bin": "13",
+          "count": 58,
+          "mae": 35.224137931034484
+        },
+        {
+          "group": "hour",
+          "bin": "14",
+          "count": 58,
+          "mae": 26.913793103448278
+        },
+        {
+          "group": "hour",
+          "bin": "15",
+          "count": 58,
+          "mae": 41.08620689655172
+        },
+        {
+          "group": "hour",
+          "bin": "16",
+          "count": 58,
+          "mae": 101.20689655172414
+        },
+        {
+          "group": "hour",
+          "bin": "17",
+          "count": 58,
+          "mae": 223.55172413793105
+        },
+        {
+          "group": "hour",
+          "bin": "18",
+          "count": 58,
+          "mae": 86.15517241379311
+        },
+        {
+          "group": "hour",
+          "bin": "19",
+          "count": 58,
+          "mae": 162.44827586206895
+        },
+        {
+          "group": "hour",
+          "bin": "20",
+          "count": 58,
+          "mae": 103.70689655172414
+        },
+        {
+          "group": "hour",
+          "bin": "21",
+          "count": 58,
+          "mae": 70.03448275862068
+        },
+        {
+          "group": "hour",
+          "bin": "22",
+          "count": 58,
+          "mae": 43.86206896551724
+        },
+        {
+          "group": "hour",
+          "bin": "23",
+          "count": 58,
+          "mae": 45.793103448275865
+        },
+        {
+          "group": "day_type",
+          "bin": "weekday",
+          "count": 977,
+          "mae": 100.96417604912999
+        },
+        {
+          "group": "day_type",
+          "bin": "weekend",
+          "count": 384,
+          "mae": 50.721354166666664
+        },
+        {
+          "group": "weather",
+          "bin": "1",
+          "count": 853,
+          "mae": 83.02813599062134
+        },
+        {
+          "group": "weather",
+          "bin": "2",
+          "count": 424,
+          "mae": 94.22877358490567
+        },
+        {
+          "group": "weather",
+          "bin": "3",
+          "count": 84,
+          "mae": 87.41666666666667
+        },
+        {
+          "group": "weather",
+          "bin": "4",
+          "count": 0,
+          "mae": null
+        },
+        {
+          "group": "demand_band",
+          "bin": "below_p25",
+          "count": 260,
+          "mae": 15.857692307692307
+        },
+        {
+          "group": "demand_band",
+          "bin": "p25_p50",
+          "count": 234,
+          "mae": 46.952991452991455
+        },
+        {
+          "group": "demand_band",
+          "bin": "p50_p75",
+          "count": 353,
+          "mae": 71.86118980169972
+        },
+        {
+          "group": "demand_band",
+          "bin": "p75_p90",
+          "count": 264,
+          "mae": 133.97348484848484
+        },
+        {
+          "group": "demand_band",
+          "bin": "p90_plus",
+          "count": 250,
+          "mae": 169.092
+        }
+      ],
+      "daily_naive": [
+        {
+          "group": "hour",
+          "bin": "0",
+          "count": 58,
+          "mae": 44.43103448275862
+        },
+        {
+          "group": "hour",
+          "bin": "1",
+          "count": 56,
+          "mae": 32.69642857142857
+        },
+        {
+          "group": "hour",
+          "bin": "2",
+          "count": 56,
+          "mae": 23.5
+        },
+        {
+          "group": "hour",
+          "bin": "3",
+          "count": 51,
+          "mae": 12.686274509803921
+        },
+        {
+          "group": "hour",
+          "bin": "4",
+          "count": 54,
+          "mae": 3.3518518518518516
+        },
+        {
+          "group": "hour",
+          "bin": "5",
+          "count": 56,
+          "mae": 11.321428571428571
+        },
+        {
+          "group": "hour",
+          "bin": "6",
+          "count": 56,
+          "mae": 41.714285714285715
+        },
+        {
+          "group": "hour",
+          "bin": "7",
+          "count": 56,
+          "mae": 138.85714285714286
+        },
+        {
+          "group": "hour",
+          "bin": "8",
+          "count": 56,
+          "mae": 221.57142857142858
+        },
+        {
+          "group": "hour",
+          "bin": "9",
+          "count": 56,
+          "mae": 74.28571428571429
+        },
+        {
+          "group": "hour",
+          "bin": "10",
+          "count": 56,
+          "mae": 85.53571428571429
+        },
+        {
+          "group": "hour",
+          "bin": "11",
+          "count": 56,
+          "mae": 99.78571428571429
+        },
+        {
+          "group": "hour",
+          "bin": "12",
+          "count": 56,
+          "mae": 119.85714285714286
+        },
+        {
+          "group": "hour",
+          "bin": "13",
+          "count": 58,
+          "mae": 128.9655172413793
+        },
+        {
+          "group": "hour",
+          "bin": "14",
+          "count": 58,
+          "mae": 129.3793103448276
+        },
+        {
+          "group": "hour",
+          "bin": "15",
+          "count": 58,
+          "mae": 126.0
+        },
+        {
+          "group": "hour",
+          "bin": "16",
+          "count": 58,
+          "mae": 91.94827586206897
+        },
+        {
+          "group": "hour",
+          "bin": "17",
+          "count": 58,
+          "mae": 153.8793103448276
+        },
+        {
+          "group": "hour",
+          "bin": "18",
+          "count": 58,
+          "mae": 143.41379310344828
+        },
+        {
+          "group": "hour",
+          "bin": "19",
+          "count": 58,
+          "mae": 105.17241379310344
+        },
+        {
+          "group": "hour",
+          "bin": "20",
+          "count": 58,
+          "mae": 69.74137931034483
+        },
+        {
+          "group": "hour",
+          "bin": "21",
+          "count": 58,
+          "mae": 54.327586206896555
+        },
+        {
+          "group": "hour",
+          "bin": "22",
+          "count": 58,
+          "mae": 39.56896551724138
+        },
+        {
+          "group": "hour",
+          "bin": "23",
+          "count": 58,
+          "mae": 43.6551724137931
+        },
+        {
+          "group": "day_type",
+          "bin": "weekday",
+          "count": 977,
+          "mae": 75.467758444217
+        },
+        {
+          "group": "day_type",
+          "bin": "weekend",
+          "count": 384,
+          "mae": 104.7265625
+        },
+        {
+          "group": "weather",
+          "bin": "1",
+          "count": 853,
+          "mae": 78.91441969519343
+        },
+        {
+          "group": "weather",
+          "bin": "2",
+          "count": 424,
+          "mae": 82.90801886792453
+        },
+        {
+          "group": "weather",
+          "bin": "3",
+          "count": 84,
+          "mae": 136.66666666666666
+        },
+        {
+          "group": "weather",
+          "bin": "4",
+          "count": 0,
+          "mae": null
+        },
+        {
+          "group": "demand_band",
+          "bin": "below_p25",
+          "count": 260,
+          "mae": 18.503846153846155
+        },
+        {
+          "group": "demand_band",
+          "bin": "p25_p50",
+          "count": 234,
+          "mae": 64.8974358974359
+        },
+        {
+          "group": "demand_band",
+          "bin": "p50_p75",
+          "count": 353,
+          "mae": 85.14447592067988
+        },
+        {
+          "group": "demand_band",
+          "bin": "p75_p90",
+          "count": 264,
+          "mae": 103.48863636363636
+        },
+        {
+          "group": "demand_band",
+          "bin": "p90_plus",
+          "count": 250,
+          "mae": 146.292
+        }
+      ],
+      "weekly_naive": [
+        {
+          "group": "hour",
+          "bin": "0",
+          "count": 58,
+          "mae": 31.224137931034484
+        },
+        {
+          "group": "hour",
+          "bin": "1",
+          "count": 56,
+          "mae": 18.446428571428573
+        },
+        {
+          "group": "hour",
+          "bin": "2",
+          "count": 56,
+          "mae": 13.357142857142858
+        },
+        {
+          "group": "hour",
+          "bin": "3",
+          "count": 51,
+          "mae": 9.254901960784315
+        },
+        {
+          "group": "hour",
+          "bin": "4",
+          "count": 54,
+          "mae": 3.5185185185185186
+        },
+        {
+          "group": "hour",
+          "bin": "5",
+          "count": 56,
+          "mae": 10.017857142857142
+        },
+        {
+          "group": "hour",
+          "bin": "6",
+          "count": 56,
+          "mae": 27.553571428571427
+        },
+        {
+          "group": "hour",
+          "bin": "7",
+          "count": 56,
+          "mae": 97.19642857142857
+        },
+        {
+          "group": "hour",
+          "bin": "8",
+          "count": 56,
+          "mae": 143.32142857142858
+        },
+        {
+          "group": "hour",
+          "bin": "9",
+          "count": 56,
+          "mae": 78.42857142857143
+        },
+        {
+          "group": "hour",
+          "bin": "10",
+          "count": 56,
+          "mae": 62.92857142857143
+        },
+        {
+          "group": "hour",
+          "bin": "11",
+          "count": 56,
+          "mae": 72.82142857142857
+        },
+        {
+          "group": "hour",
+          "bin": "12",
+          "count": 56,
+          "mae": 95.85714285714286
+        },
+        {
+          "group": "hour",
+          "bin": "13",
+          "count": 58,
+          "mae": 99.63793103448276
+        },
+        {
+          "group": "hour",
+          "bin": "14",
+          "count": 58,
+          "mae": 103.75862068965517
+        },
+        {
+          "group": "hour",
+          "bin": "15",
+          "count": 58,
+          "mae": 102.67241379310344
+        },
+        {
+          "group": "hour",
+          "bin": "16",
+          "count": 58,
+          "mae": 106.60344827586206
+        },
+        {
+          "group": "hour",
+          "bin": "17",
+          "count": 58,
+          "mae": 158.43103448275863
+        },
+        {
+          "group": "hour",
+          "bin": "18",
+          "count": 58,
+          "mae": 144.6206896551724
+        },
+        {
+          "group": "hour",
+          "bin": "19",
+          "count": 58,
+          "mae": 104.86206896551724
+        },
+        {
+          "group": "hour",
+          "bin": "20",
+          "count": 58,
+          "mae": 67.77586206896552
+        },
+        {
+          "group": "hour",
+          "bin": "21",
+          "count": 58,
+          "mae": 61.10344827586207
+        },
+        {
+          "group": "hour",
+          "bin": "22",
+          "count": 58,
+          "mae": 46.706896551724135
+        },
+        {
+          "group": "hour",
+          "bin": "23",
+          "count": 58,
+          "mae": 44.01724137931034
+        },
+        {
+          "group": "day_type",
+          "bin": "weekday",
+          "count": 977,
+          "mae": 67.96212896622313
+        },
+        {
+          "group": "day_type",
+          "bin": "weekend",
+          "count": 384,
+          "mae": 81.04427083333333
+        },
+        {
+          "group": "weather",
+          "bin": "1",
+          "count": 853,
+          "mae": 65.72567409144197
+        },
+        {
+          "group": "weather",
+          "bin": "2",
+          "count": 424,
+          "mae": 72.81603773584905
+        },
+        {
+          "group": "weather",
+          "bin": "3",
+          "count": 84,
+          "mae": 125.97619047619048
+        },
+        {
+          "group": "weather",
+          "bin": "4",
+          "count": 0,
+          "mae": null
+        },
+        {
+          "group": "demand_band",
+          "bin": "below_p25",
+          "count": 260,
+          "mae": 12.042307692307693
+        },
+        {
+          "group": "demand_band",
+          "bin": "p25_p50",
+          "count": 234,
+          "mae": 65.31623931623932
+        },
+        {
+          "group": "demand_band",
+          "bin": "p50_p75",
+          "count": 353,
+          "mae": 73.90368271954674
+        },
+        {
+          "group": "demand_band",
+          "bin": "p75_p90",
+          "count": 264,
+          "mae": 91.85606060606061
+        },
+        {
+          "group": "demand_band",
+          "bin": "p90_plus",
+          "count": 250,
+          "mae": 115.068
+        }
+      ],
+      "ridge": [
+        {
+          "group": "hour",
+          "bin": "0",
+          "count": 58,
+          "mae": 28.062926173070053
+        },
+        {
+          "group": "hour",
+          "bin": "1",
+          "count": 56,
+          "mae": 16.786547807002524
+        },
+        {
+          "group": "hour",
+          "bin": "2",
+          "count": 56,
+          "mae": 15.069879532919613
+        },
+        {
+          "group": "hour",
+          "bin": "3",
+          "count": 51,
+          "mae": 10.547285504270194
+        },
+        {
+          "group": "hour",
+          "bin": "4",
+          "count": 54,
+          "mae": 8.786269701267976
+        },
+        {
+          "group": "hour",
+          "bin": "5",
+          "count": 56,
+          "mae": 11.784474103413272
+        },
+        {
+          "group": "hour",
+          "bin": "6",
+          "count": 56,
+          "mae": 28.88455231776702
+        },
+        {
+          "group": "hour",
+          "bin": "7",
+          "count": 56,
+          "mae": 91.6480246955244
+        },
+        {
+          "group": "hour",
+          "bin": "8",
+          "count": 56,
+          "mae": 102.80242247516493
+        },
+        {
+          "group": "hour",
+          "bin": "9",
+          "count": 56,
+          "mae": 108.77433346612166
+        },
+        {
+          "group": "hour",
+          "bin": "10",
+          "count": 56,
+          "mae": 42.46918890987489
+        },
+        {
+          "group": "hour",
+          "bin": "11",
+          "count": 56,
+          "mae": 41.424573344585546
+        },
+        {
+          "group": "hour",
+          "bin": "12",
+          "count": 56,
+          "mae": 49.223796916713695
+        },
+        {
+          "group": "hour",
+          "bin": "13",
+          "count": 58,
+          "mae": 53.33573668585856
+        },
+        {
+          "group": "hour",
+          "bin": "14",
+          "count": 58,
+          "mae": 44.397226852564486
+        },
+        {
+          "group": "hour",
+          "bin": "15",
+          "count": 58,
+          "mae": 44.97738310974529
+        },
+        {
+          "group": "hour",
+          "bin": "16",
+          "count": 58,
+          "mae": 55.27886611137763
+        },
+        {
+          "group": "hour",
+          "bin": "17",
+          "count": 58,
+          "mae": 114.14083589417952
+        },
+        {
+          "group": "hour",
+          "bin": "18",
+          "count": 58,
+          "mae": 59.75119052989917
+        },
+        {
+          "group": "hour",
+          "bin": "19",
+          "count": 58,
+          "mae": 47.83775432942306
+        },
+        {
+          "group": "hour",
+          "bin": "20",
+          "count": 58,
+          "mae": 44.90665204451289
+        },
+        {
+          "group": "hour",
+          "bin": "21",
+          "count": 58,
+          "mae": 39.11522594512008
+        },
+        {
+          "group": "hour",
+          "bin": "22",
+          "count": 58,
+          "mae": 26.229634999662004
+        },
+        {
+          "group": "hour",
+          "bin": "23",
+          "count": 58,
+          "mae": 25.442931140953334
+        },
+        {
+          "group": "day_type",
+          "bin": "weekday",
+          "count": 977,
+          "mae": 45.366878605291085
+        },
+        {
+          "group": "day_type",
+          "bin": "weekend",
+          "count": 384,
+          "mae": 49.54988351154946
+        },
+        {
+          "group": "weather",
+          "bin": "1",
+          "count": 853,
+          "mae": 45.49983959510548
+        },
+        {
+          "group": "weather",
+          "bin": "2",
+          "count": 424,
+          "mae": 46.2246694145554
+        },
+        {
+          "group": "weather",
+          "bin": "3",
+          "count": 84,
+          "mae": 58.809198326284665
+        },
+        {
+          "group": "weather",
+          "bin": "4",
+          "count": 0,
+          "mae": null
+        },
+        {
+          "group": "demand_band",
+          "bin": "below_p25",
+          "count": 260,
+          "mae": 14.13906758022226
+        },
+        {
+          "group": "demand_band",
+          "bin": "p25_p50",
+          "count": 234,
+          "mae": 35.312272523189655
+        },
+        {
+          "group": "demand_band",
+          "bin": "p50_p75",
+          "count": 353,
+          "mae": 41.680161329670064
+        },
+        {
+          "group": "demand_band",
+          "bin": "p75_p90",
+          "count": 264,
+          "mae": 64.3005258079063
+        },
+        {
+          "group": "demand_band",
+          "bin": "p90_plus",
+          "count": 250,
+          "mae": 78.8917222474377
+        }
+      ],
+      "random_forest": [
+        {
+          "group": "hour",
+          "bin": "0",
+          "count": 58,
+          "mae": 22.40525387335914
+        },
+        {
+          "group": "hour",
+          "bin": "1",
+          "count": 56,
+          "mae": 9.779331520740039
+        },
+        {
+          "group": "hour",
+          "bin": "2",
+          "count": 56,
+          "mae": 8.243273783729204
+        },
+        {
+          "group": "hour",
+          "bin": "3",
+          "count": 51,
+          "mae": 6.307129196507202
+        },
+        {
+          "group": "hour",
+          "bin": "4",
+          "count": 54,
+          "mae": 2.7040876476820865
+        },
+        {
+          "group": "hour",
+          "bin": "5",
+          "count": 56,
+          "mae": 7.428403156531187
+        },
+        {
+          "group": "hour",
+          "bin": "6",
+          "count": 56,
+          "mae": 13.902183515516104
+        },
+        {
+          "group": "hour",
+          "bin": "7",
+          "count": 56,
+          "mae": 33.996206180940966
+        },
+        {
+          "group": "hour",
+          "bin": "8",
+          "count": 56,
+          "mae": 68.12989443409465
+        },
+        {
+          "group": "hour",
+          "bin": "9",
+          "count": 56,
+          "mae": 30.243222465322365
+        },
+        {
+          "group": "hour",
+          "bin": "10",
+          "count": 56,
+          "mae": 33.734947366278895
+        },
+        {
+          "group": "hour",
+          "bin": "11",
+          "count": 56,
+          "mae": 32.05412030198722
+        },
+        {
+          "group": "hour",
+          "bin": "12",
+          "count": 56,
+          "mae": 42.37336769011792
+        },
+        {
+          "group": "hour",
+          "bin": "13",
+          "count": 58,
+          "mae": 46.80337152727036
+        },
+        {
+          "group": "hour",
+          "bin": "14",
+          "count": 58,
+          "mae": 43.62174627355691
+        },
+        {
+          "group": "hour",
+          "bin": "15",
+          "count": 58,
+          "mae": 38.46282304345767
+        },
+        {
+          "group": "hour",
+          "bin": "16",
+          "count": 58,
+          "mae": 43.348108873424884
+        },
+        {
+          "group": "hour",
+          "bin": "17",
+          "count": 58,
+          "mae": 76.6888933786038
+        },
+        {
+          "group": "hour",
+          "bin": "18",
+          "count": 58,
+          "mae": 56.03934549721028
+        },
+        {
+          "group": "hour",
+          "bin": "19",
+          "count": 58,
+          "mae": 44.78335113079811
+        },
+        {
+          "group": "hour",
+          "bin": "20",
+          "count": 58,
+          "mae": 25.168042535494152
+        },
+        {
+          "group": "hour",
+          "bin": "21",
+          "count": 58,
+          "mae": 28.33376200100267
+        },
+        {
+          "group": "hour",
+          "bin": "22",
+          "count": 58,
+          "mae": 17.559739465204956
+        },
+        {
+          "group": "hour",
+          "bin": "23",
+          "count": 58,
+          "mae": 22.07021888722618
+        },
+        {
+          "group": "day_type",
+          "bin": "weekday",
+          "count": 977,
+          "mae": 30.795070114142174
+        },
+        {
+          "group": "day_type",
+          "bin": "weekend",
+          "count": 384,
+          "mae": 33.96085447905625
+        },
+        {
+          "group": "weather",
+          "bin": "1",
+          "count": 853,
+          "mae": 29.50729565151086
+        },
+        {
+          "group": "weather",
+          "bin": "2",
+          "count": 424,
+          "mae": 31.788231936886035
+        },
+        {
+          "group": "weather",
+          "bin": "3",
+          "count": 84,
+          "mae": 53.33116773209601
+        },
+        {
+          "group": "weather",
+          "bin": "4",
+          "count": 0,
+          "mae": null
+        },
+        {
+          "group": "demand_band",
+          "bin": "below_p25",
+          "count": 260,
+          "mae": 6.410729705091891
+        },
+        {
+          "group": "demand_band",
+          "bin": "p25_p50",
+          "count": 234,
+          "mae": 23.07791161737779
+        },
+        {
+          "group": "demand_band",
+          "bin": "p50_p75",
+          "count": 353,
+          "mae": 31.205834574575213
+        },
+        {
+          "group": "demand_band",
+          "bin": "p75_p90",
+          "count": 264,
+          "mae": 41.22839874033874
+        },
+        {
+          "group": "demand_band",
+          "bin": "p90_plus",
+          "count": 250,
+          "mae": 56.64309482963894
+        }
+      ],
+      "xgboost": [
+        {
+          "group": "hour",
+          "bin": "0",
+          "count": 58,
+          "mae": 22.265154608364764
+        },
+        {
+          "group": "hour",
+          "bin": "1",
+          "count": 56,
+          "mae": 11.321901168142047
+        },
+        {
+          "group": "hour",
+          "bin": "2",
+          "count": 56,
+          "mae": 8.85226765700749
+        },
+        {
+          "group": "hour",
+          "bin": "3",
+          "count": 51,
+          "mae": 6.2715020284933205
+        },
+        {
+          "group": "hour",
+          "bin": "4",
+          "count": 54,
+          "mae": 3.4409703192887484
+        },
+        {
+          "group": "hour",
+          "bin": "5",
+          "count": 56,
+          "mae": 7.817462410245623
+        },
+        {
+          "group": "hour",
+          "bin": "6",
+          "count": 56,
+          "mae": 13.828507832118444
+        },
+        {
+          "group": "hour",
+          "bin": "7",
+          "count": 56,
+          "mae": 32.715562547956196
+        },
+        {
+          "group": "hour",
+          "bin": "8",
+          "count": 56,
+          "mae": 66.8326587677002
+        },
+        {
+          "group": "hour",
+          "bin": "9",
+          "count": 56,
+          "mae": 29.94169957297189
+        },
+        {
+          "group": "hour",
+          "bin": "10",
+          "count": 56,
+          "mae": 26.282117571149552
+        },
+        {
+          "group": "hour",
+          "bin": "11",
+          "count": 56,
+          "mae": 30.818327495029994
+        },
+        {
+          "group": "hour",
+          "bin": "12",
+          "count": 56,
+          "mae": 35.69039685385568
+        },
+        {
+          "group": "hour",
+          "bin": "13",
+          "count": 58,
+          "mae": 41.55433220698916
+        },
+        {
+          "group": "hour",
+          "bin": "14",
+          "count": 58,
+          "mae": 33.60210510780071
+        },
+        {
+          "group": "hour",
+          "bin": "15",
+          "count": 58,
+          "mae": 34.99506036166487
+        },
+        {
+          "group": "hour",
+          "bin": "16",
+          "count": 58,
+          "mae": 39.61448774666622
+        },
+        {
+          "group": "hour",
+          "bin": "17",
+          "count": 58,
+          "mae": 60.204724805108434
+        },
+        {
+          "group": "hour",
+          "bin": "18",
+          "count": 58,
+          "mae": 48.05823727311759
+        },
+        {
+          "group": "hour",
+          "bin": "19",
+          "count": 58,
+          "mae": 38.14329989203091
+        },
+        {
+          "group": "hour",
+          "bin": "20",
+          "count": 58,
+          "mae": 28.39837067702721
+        },
+        {
+          "group": "hour",
+          "bin": "21",
+          "count": 58,
+          "mae": 30.043919070013636
+        },
+        {
+          "group": "hour",
+          "bin": "22",
+          "count": 58,
+          "mae": 19.164928699361866
+        },
+        {
+          "group": "hour",
+          "bin": "23",
+          "count": 58,
+          "mae": 21.91712945083092
+        },
+        {
+          "group": "day_type",
+          "bin": "weekday",
+          "count": 977,
+          "mae": 29.354403620061515
+        },
+        {
+          "group": "day_type",
+          "bin": "weekend",
+          "count": 384,
+          "mae": 28.2756215184927
+        },
+        {
+          "group": "weather",
+          "bin": "1",
+          "count": 853,
+          "mae": 27.17727201513221
+        },
+        {
+          "group": "weather",
+          "bin": "2",
+          "count": 424,
+          "mae": 29.882908135090233
+        },
+        {
+          "group": "weather",
+          "bin": "3",
+          "count": 84,
+          "mae": 43.86339192518166
+        },
+        {
+          "group": "weather",
+          "bin": "4",
+          "count": 0,
+          "mae": null
+        },
+        {
+          "group": "demand_band",
+          "bin": "below_p25",
+          "count": 260,
+          "mae": 6.745530309356176
+        },
+        {
+          "group": "demand_band",
+          "bin": "p25_p50",
+          "count": 234,
+          "mae": 21.540956313793476
+        },
+        {
+          "group": "demand_band",
+          "bin": "p50_p75",
+          "count": 353,
+          "mae": 27.286393098047704
+        },
+        {
+          "group": "demand_band",
+          "bin": "p75_p90",
+          "count": 264,
+          "mae": 39.917483387571394
+        },
+        {
+          "group": "demand_band",
+          "bin": "p90_plus",
+          "count": 250,
+          "mae": 50.289427856445315
+        }
+      ]
+    },
+    "test": {
+      "persistence": [
+        {
+          "group": "hour",
+          "bin": "0",
+          "count": 31,
+          "mae": 26.29032258064516
+        },
+        {
+          "group": "hour",
+          "bin": "1",
+          "count": 31,
+          "mae": 13.96774193548387
+        },
+        {
+          "group": "hour",
+          "bin": "2",
+          "count": 31,
+          "mae": 11.225806451612904
+        },
+        {
+          "group": "hour",
+          "bin": "3",
+          "count": 28,
+          "mae": 12.321428571428571
+        },
+        {
+          "group": "hour",
+          "bin": "4",
+          "count": 28,
+          "mae": 7.392857142857143
+        },
+        {
+          "group": "hour",
+          "bin": "5",
+          "count": 30,
+          "mae": 15.133333333333333
+        },
+        {
+          "group": "hour",
+          "bin": "6",
+          "count": 31,
+          "mae": 47.12903225806452
+        },
+        {
+          "group": "hour",
+          "bin": "7",
+          "count": 31,
+          "mae": 123.51612903225806
+        },
+        {
+          "group": "hour",
+          "bin": "8",
+          "count": 31,
+          "mae": 170.09677419354838
+        },
+        {
+          "group": "hour",
+          "bin": "9",
+          "count": 31,
+          "mae": 181.38709677419354
+        },
+        {
+          "group": "hour",
+          "bin": "10",
+          "count": 31,
+          "mae": 104.64516129032258
+        },
+        {
+          "group": "hour",
+          "bin": "11",
+          "count": 31,
+          "mae": 42.61290322580645
+        },
+        {
+          "group": "hour",
+          "bin": "12",
+          "count": 31,
+          "mae": 51.58064516129032
+        },
+        {
+          "group": "hour",
+          "bin": "13",
+          "count": 31,
+          "mae": 27.838709677419356
+        },
+        {
+          "group": "hour",
+          "bin": "14",
+          "count": 31,
+          "mae": 21.903225806451612
+        },
+        {
+          "group": "hour",
+          "bin": "15",
+          "count": 31,
+          "mae": 28.516129032258064
+        },
+        {
+          "group": "hour",
+          "bin": "16",
+          "count": 31,
+          "mae": 62.903225806451616
+        },
+        {
+          "group": "hour",
+          "bin": "17",
+          "count": 31,
+          "mae": 139.16129032258064
+        },
+        {
+          "group": "hour",
+          "bin": "18",
+          "count": 31,
+          "mae": 44.483870967741936
+        },
+        {
+          "group": "hour",
+          "bin": "19",
+          "count": 31,
+          "mae": 100.12903225806451
+        },
+        {
+          "group": "hour",
+          "bin": "20",
+          "count": 31,
+          "mae": 69.64516129032258
+        },
+        {
+          "group": "hour",
+          "bin": "21",
+          "count": 31,
+          "mae": 36.83870967741935
+        },
+        {
+          "group": "hour",
+          "bin": "22",
+          "count": 31,
+          "mae": 37.74193548387097
+        },
+        {
+          "group": "hour",
+          "bin": "23",
+          "count": 31,
+          "mae": 26.870967741935484
+        },
+        {
+          "group": "day_type",
+          "bin": "weekday",
+          "count": 497,
+          "mae": 71.66398390342053
+        },
+        {
+          "group": "day_type",
+          "bin": "weekend",
+          "count": 240,
+          "mae": 32.55
+        },
+        {
+          "group": "weather",
+          "bin": "1",
+          "count": 332,
+          "mae": 67.34036144578313
+        },
+        {
+          "group": "weather",
+          "bin": "2",
+          "count": 335,
+          "mae": 56.2955223880597
+        },
+        {
+          "group": "weather",
+          "bin": "3",
+          "count": 70,
+          "mae": 31.614285714285714
+        },
+        {
+          "group": "weather",
+          "bin": "4",
+          "count": 0,
+          "mae": null
+        },
+        {
+          "group": "demand_band",
+          "bin": "below_p25",
+          "count": 213,
+          "mae": 11.44131455399061
+        },
+        {
+          "group": "demand_band",
+          "bin": "p25_p50",
+          "count": 190,
+          "mae": 38.189473684210526
+        },
+        {
+          "group": "demand_band",
+          "bin": "p50_p75",
+          "count": 177,
+          "mae": 55.96045197740113
+        },
+        {
+          "group": "demand_band",
+          "bin": "p75_p90",
+          "count": 95,
+          "mae": 146.85263157894738
+        },
+        {
+          "group": "demand_band",
+          "bin": "p90_plus",
+          "count": 62,
+          "mae": 159.3548387096774
+        }
+      ],
+      "daily_naive": [
+        {
+          "group": "hour",
+          "bin": "0",
+          "count": 31,
+          "mae": 23.096774193548388
+        },
+        {
+          "group": "hour",
+          "bin": "1",
+          "count": 31,
+          "mae": 21.612903225806452
+        },
+        {
+          "group": "hour",
+          "bin": "2",
+          "count": 31,
+          "mae": 17.193548387096776
+        },
+        {
+          "group": "hour",
+          "bin": "3",
+          "count": 28,
+          "mae": 9.535714285714286
+        },
+        {
+          "group": "hour",
+          "bin": "4",
+          "count": 28,
+          "mae": 2.107142857142857
+        },
+        {
+          "group": "hour",
+          "bin": "5",
+          "count": 30,
+          "mae": 10.066666666666666
+        },
+        {
+          "group": "hour",
+          "bin": "6",
+          "count": 31,
+          "mae": 32.25806451612903
+        },
+        {
+          "group": "hour",
+          "bin": "7",
+          "count": 31,
+          "mae": 96.93548387096774
+        },
+        {
+          "group": "hour",
+          "bin": "8",
+          "count": 31,
+          "mae": 168.74193548387098
+        },
+        {
+          "group": "hour",
+          "bin": "9",
+          "count": 31,
+          "mae": 71.96774193548387
+        },
+        {
+          "group": "hour",
+          "bin": "10",
+          "count": 31,
+          "mae": 49.45161290322581
+        },
+        {
+          "group": "hour",
+          "bin": "11",
+          "count": 31,
+          "mae": 69.93548387096774
+        },
+        {
+          "group": "hour",
+          "bin": "12",
+          "count": 31,
+          "mae": 89.80645161290323
+        },
+        {
+          "group": "hour",
+          "bin": "13",
+          "count": 31,
+          "mae": 89.96774193548387
+        },
+        {
+          "group": "hour",
+          "bin": "14",
+          "count": 31,
+          "mae": 86.90322580645162
+        },
+        {
+          "group": "hour",
+          "bin": "15",
+          "count": 31,
+          "mae": 82.48387096774194
+        },
+        {
+          "group": "hour",
+          "bin": "16",
+          "count": 31,
+          "mae": 63.064516129032256
+        },
+        {
+          "group": "hour",
+          "bin": "17",
+          "count": 31,
+          "mae": 112.25806451612904
+        },
+        {
+          "group": "hour",
+          "bin": "18",
+          "count": 31,
+          "mae": 113.70967741935483
+        },
+        {
+          "group": "hour",
+          "bin": "19",
+          "count": 31,
+          "mae": 74.12903225806451
+        },
+        {
+          "group": "hour",
+          "bin": "20",
+          "count": 31,
+          "mae": 49.03225806451613
+        },
+        {
+          "group": "hour",
+          "bin": "21",
+          "count": 31,
+          "mae": 43.25806451612903
+        },
+        {
+          "group": "hour",
+          "bin": "22",
+          "count": 31,
+          "mae": 33.935483870967744
+        },
+        {
+          "group": "hour",
+          "bin": "23",
+          "count": 31,
+          "mae": 29.387096774193548
+        },
+        {
+          "group": "day_type",
+          "bin": "weekday",
+          "count": 497,
+          "mae": 52.46277665995976
+        },
+        {
+          "group": "day_type",
+          "bin": "weekend",
+          "count": 240,
+          "mae": 77.27916666666667
+        },
+        {
+          "group": "weather",
+          "bin": "1",
+          "count": 332,
+          "mae": 51.265060240963855
+        },
+        {
+          "group": "weather",
+          "bin": "2",
+          "count": 335,
+          "mae": 67.02388059701492
+        },
+        {
+          "group": "weather",
+          "bin": "3",
+          "count": 70,
+          "mae": 73.54285714285714
+        },
+        {
+          "group": "weather",
+          "bin": "4",
+          "count": 0,
+          "mae": null
+        },
+        {
+          "group": "demand_band",
+          "bin": "below_p25",
+          "count": 213,
+          "mae": 23.633802816901408
+        },
+        {
+          "group": "demand_band",
+          "bin": "p25_p50",
+          "count": 190,
+          "mae": 56.50526315789474
+        },
+        {
+          "group": "demand_band",
+          "bin": "p50_p75",
+          "count": 177,
+          "mae": 65.50282485875707
+        },
+        {
+          "group": "demand_band",
+          "bin": "p75_p90",
+          "count": 95,
+          "mae": 87.58947368421053
+        },
+        {
+          "group": "demand_band",
+          "bin": "p90_plus",
+          "count": 62,
+          "mae": 144.1290322580645
+        }
+      ],
+      "weekly_naive": [
+        {
+          "group": "hour",
+          "bin": "0",
+          "count": 31,
+          "mae": 20.387096774193548
+        },
+        {
+          "group": "hour",
+          "bin": "1",
+          "count": 31,
+          "mae": 14.870967741935484
+        },
+        {
+          "group": "hour",
+          "bin": "2",
+          "count": 31,
+          "mae": 9.225806451612904
+        },
+        {
+          "group": "hour",
+          "bin": "3",
+          "count": 28,
+          "mae": 6.214285714285714
+        },
+        {
+          "group": "hour",
+          "bin": "4",
+          "count": 28,
+          "mae": 3.642857142857143
+        },
+        {
+          "group": "hour",
+          "bin": "5",
+          "count": 30,
+          "mae": 8.066666666666666
+        },
+        {
+          "group": "hour",
+          "bin": "6",
+          "count": 31,
+          "mae": 23.483870967741936
+        },
+        {
+          "group": "hour",
+          "bin": "7",
+          "count": 31,
+          "mae": 79.96774193548387
+        },
+        {
+          "group": "hour",
+          "bin": "8",
+          "count": 31,
+          "mae": 142.32258064516128
+        },
+        {
+          "group": "hour",
+          "bin": "9",
+          "count": 31,
+          "mae": 72.83870967741936
+        },
+        {
+          "group": "hour",
+          "bin": "10",
+          "count": 31,
+          "mae": 52.41935483870968
+        },
+        {
+          "group": "hour",
+          "bin": "11",
+          "count": 31,
+          "mae": 72.3225806451613
+        },
+        {
+          "group": "hour",
+          "bin": "12",
+          "count": 31,
+          "mae": 103.74193548387096
+        },
+        {
+          "group": "hour",
+          "bin": "13",
+          "count": 31,
+          "mae": 96.64516129032258
+        },
+        {
+          "group": "hour",
+          "bin": "14",
+          "count": 31,
+          "mae": 98.2258064516129
+        },
+        {
+          "group": "hour",
+          "bin": "15",
+          "count": 31,
+          "mae": 98.06451612903226
+        },
+        {
+          "group": "hour",
+          "bin": "16",
+          "count": 31,
+          "mae": 120.96774193548387
+        },
+        {
+          "group": "hour",
+          "bin": "17",
+          "count": 31,
+          "mae": 132.80645161290323
+        },
+        {
+          "group": "hour",
+          "bin": "18",
+          "count": 31,
+          "mae": 124.70967741935483
+        },
+        {
+          "group": "hour",
+          "bin": "19",
+          "count": 31,
+          "mae": 88.6774193548387
+        },
+        {
+          "group": "hour",
+          "bin": "20",
+          "count": 31,
+          "mae": 62.67741935483871
+        },
+        {
+          "group": "hour",
+          "bin": "21",
+          "count": 31,
+          "mae": 55.516129032258064
+        },
+        {
+          "group": "hour",
+          "bin": "22",
+          "count": 31,
+          "mae": 43.03225806451613
+        },
+        {
+          "group": "hour",
+          "bin": "23",
+          "count": 31,
+          "mae": 32.483870967741936
+        },
+        {
+          "group": "day_type",
+          "bin": "weekday",
+          "count": 497,
+          "mae": 66.82293762575453
+        },
+        {
+          "group": "day_type",
+          "bin": "weekend",
+          "count": 240,
+          "mae": 63.391666666666666
+        },
+        {
+          "group": "weather",
+          "bin": "1",
+          "count": 332,
+          "mae": 56.605421686746986
+        },
+        {
+          "group": "weather",
+          "bin": "2",
+          "count": 335,
+          "mae": 60.56417910447761
+        },
+        {
+          "group": "weather",
+          "bin": "3",
+          "count": 70,
+          "mae": 133.47142857142856
+        },
+        {
+          "group": "weather",
+          "bin": "4",
+          "count": 0,
+          "mae": null
+        },
+        {
+          "group": "demand_band",
+          "bin": "below_p25",
+          "count": 213,
+          "mae": 48.859154929577464
+        },
+        {
+          "group": "demand_band",
+          "bin": "p25_p50",
+          "count": 190,
+          "mae": 66.39473684210526
+        },
+        {
+          "group": "demand_band",
+          "bin": "p50_p75",
+          "count": 177,
+          "mae": 66.0
+        },
+        {
+          "group": "demand_band",
+          "bin": "p75_p90",
+          "count": 95,
+          "mae": 72.07368421052631
+        },
+        {
+          "group": "demand_band",
+          "bin": "p90_plus",
+          "count": 62,
+          "mae": 110.87096774193549
+        }
+      ],
+      "ridge": [
+        {
+          "group": "hour",
+          "bin": "0",
+          "count": 31,
+          "mae": 16.67637820721998
+        },
+        {
+          "group": "hour",
+          "bin": "1",
+          "count": 31,
+          "mae": 11.749664720250658
+        },
+        {
+          "group": "hour",
+          "bin": "2",
+          "count": 31,
+          "mae": 8.858136978394397
+        },
+        {
+          "group": "hour",
+          "bin": "3",
+          "count": 28,
+          "mae": 5.471527257013271
+        },
+        {
+          "group": "hour",
+          "bin": "4",
+          "count": 28,
+          "mae": 6.381623687911696
+        },
+        {
+          "group": "hour",
+          "bin": "5",
+          "count": 30,
+          "mae": 7.043554935017659
+        },
+        {
+          "group": "hour",
+          "bin": "6",
+          "count": 31,
+          "mae": 18.836029926080442
+        },
+        {
+          "group": "hour",
+          "bin": "7",
+          "count": 31,
+          "mae": 73.44972979648921
+        },
+        {
+          "group": "hour",
+          "bin": "8",
+          "count": 31,
+          "mae": 85.84838456166105
+        },
+        {
+          "group": "hour",
+          "bin": "9",
+          "count": 31,
+          "mae": 89.63047197900723
+        },
+        {
+          "group": "hour",
+          "bin": "10",
+          "count": 31,
+          "mae": 34.51848435141822
+        },
+        {
+          "group": "hour",
+          "bin": "11",
+          "count": 31,
+          "mae": 41.88311278867972
+        },
+        {
+          "group": "hour",
+          "bin": "12",
+          "count": 31,
+          "mae": 44.07455019545679
+        },
+        {
+          "group": "hour",
+          "bin": "13",
+          "count": 31,
+          "mae": 36.2437363240491
+        },
+        {
+          "group": "hour",
+          "bin": "14",
+          "count": 31,
+          "mae": 37.687991973181084
+        },
+        {
+          "group": "hour",
+          "bin": "15",
+          "count": 31,
+          "mae": 39.67765722581764
+        },
+        {
+          "group": "hour",
+          "bin": "16",
+          "count": 31,
+          "mae": 42.11179614841912
+        },
+        {
+          "group": "hour",
+          "bin": "17",
+          "count": 31,
+          "mae": 92.99311626768348
+        },
+        {
+          "group": "hour",
+          "bin": "18",
+          "count": 31,
+          "mae": 51.903670117431496
+        },
+        {
+          "group": "hour",
+          "bin": "19",
+          "count": 31,
+          "mae": 35.38730641714297
+        },
+        {
+          "group": "hour",
+          "bin": "20",
+          "count": 31,
+          "mae": 20.652641644859532
+        },
+        {
+          "group": "hour",
+          "bin": "21",
+          "count": 31,
+          "mae": 28.156100640564407
+        },
+        {
+          "group": "hour",
+          "bin": "22",
+          "count": 31,
+          "mae": 20.79884938372503
+        },
+        {
+          "group": "hour",
+          "bin": "23",
+          "count": 31,
+          "mae": 20.77311945566442
+        },
+        {
+          "group": "day_type",
+          "bin": "weekday",
+          "count": 497,
+          "mae": 33.391562842246294
+        },
+        {
+          "group": "day_type",
+          "bin": "weekend",
+          "count": 240,
+          "mae": 43.15344560046291
+        },
+        {
+          "group": "weather",
+          "bin": "1",
+          "count": 332,
+          "mae": 35.64259302311134
+        },
+        {
+          "group": "weather",
+          "bin": "2",
+          "count": 335,
+          "mae": 36.49319067513896
+        },
+        {
+          "group": "weather",
+          "bin": "3",
+          "count": 70,
+          "mae": 41.34105595518552
+        },
+        {
+          "group": "weather",
+          "bin": "4",
+          "count": 0,
+          "mae": null
+        },
+        {
+          "group": "demand_band",
+          "bin": "below_p25",
+          "count": 213,
+          "mae": 19.260573988379587
+        },
+        {
+          "group": "demand_band",
+          "bin": "p25_p50",
+          "count": 190,
+          "mae": 34.63131372579928
+        },
+        {
+          "group": "demand_band",
+          "bin": "p50_p75",
+          "count": 177,
+          "mae": 35.786728210002316
+        },
+        {
+          "group": "demand_band",
+          "bin": "p75_p90",
+          "count": 95,
+          "mae": 59.6787610080427
+        },
+        {
+          "group": "demand_band",
+          "bin": "p90_plus",
+          "count": 62,
+          "mae": 68.8104616184891
+        }
+      ],
+      "random_forest": [
+        {
+          "group": "hour",
+          "bin": "0",
+          "count": 31,
+          "mae": 8.336254246359013
+        },
+        {
+          "group": "hour",
+          "bin": "1",
+          "count": 31,
+          "mae": 5.945354754530273
+        },
+        {
+          "group": "hour",
+          "bin": "2",
+          "count": 31,
+          "mae": 3.1969760703644967
+        },
+        {
+          "group": "hour",
+          "bin": "3",
+          "count": 28,
+          "mae": 3.9247605702593655
+        },
+        {
+          "group": "hour",
+          "bin": "4",
+          "count": 28,
+          "mae": 2.063308071458143
+        },
+        {
+          "group": "hour",
+          "bin": "5",
+          "count": 30,
+          "mae": 5.61444728608997
+        },
+        {
+          "group": "hour",
+          "bin": "6",
+          "count": 31,
+          "mae": 9.630158878149205
+        },
+        {
+          "group": "hour",
+          "bin": "7",
+          "count": 31,
+          "mae": 28.125325283404045
+        },
+        {
+          "group": "hour",
+          "bin": "8",
+          "count": 31,
+          "mae": 36.348141692954975
+        },
+        {
+          "group": "hour",
+          "bin": "9",
+          "count": 31,
+          "mae": 29.02660844823838
+        },
+        {
+          "group": "hour",
+          "bin": "10",
+          "count": 31,
+          "mae": 25.018540835363503
+        },
+        {
+          "group": "hour",
+          "bin": "11",
+          "count": 31,
+          "mae": 23.503223860083118
+        },
+        {
+          "group": "hour",
+          "bin": "12",
+          "count": 31,
+          "mae": 28.989206229409216
+        },
+        {
+          "group": "hour",
+          "bin": "13",
+          "count": 31,
+          "mae": 32.18137340919716
+        },
+        {
+          "group": "hour",
+          "bin": "14",
+          "count": 31,
+          "mae": 26.853208354587498
+        },
+        {
+          "group": "hour",
+          "bin": "15",
+          "count": 31,
+          "mae": 28.787092520555564
+        },
+        {
+          "group": "hour",
+          "bin": "16",
+          "count": 31,
+          "mae": 30.28271502028574
+        },
+        {
+          "group": "hour",
+          "bin": "17",
+          "count": 31,
+          "mae": 60.68192759928876
+        },
+        {
+          "group": "hour",
+          "bin": "18",
+          "count": 31,
+          "mae": 48.14812582441019
+        },
+        {
+          "group": "hour",
+          "bin": "19",
+          "count": 31,
+          "mae": 26.629889217134725
+        },
+        {
+          "group": "hour",
+          "bin": "20",
+          "count": 31,
+          "mae": 12.427220095535908
+        },
+        {
+          "group": "hour",
+          "bin": "21",
+          "count": 31,
+          "mae": 15.826316533692953
+        },
+        {
+          "group": "hour",
+          "bin": "22",
+          "count": 31,
+          "mae": 13.977154554573575
+        },
+        {
+          "group": "hour",
+          "bin": "23",
+          "count": 31,
+          "mae": 11.300331025375378
+        },
+        {
+          "group": "day_type",
+          "bin": "weekday",
+          "count": 497,
+          "mae": 21.943521058666224
+        },
+        {
+          "group": "day_type",
+          "bin": "weekend",
+          "count": 240,
+          "mae": 21.215995218549924
+        },
+        {
+          "group": "weather",
+          "bin": "1",
+          "count": 332,
+          "mae": 20.65962838393353
+        },
+        {
+          "group": "weather",
+          "bin": "2",
+          "count": 335,
+          "mae": 21.06033929300592
+        },
+        {
+          "group": "weather",
+          "bin": "3",
+          "count": 70,
+          "mae": 29.76512188551684
+        },
+        {
+          "group": "weather",
+          "bin": "4",
+          "count": 0,
+          "mae": null
+        },
+        {
+          "group": "demand_band",
+          "bin": "below_p25",
+          "count": 213,
+          "mae": 9.261651600498158
+        },
+        {
+          "group": "demand_band",
+          "bin": "p25_p50",
+          "count": 190,
+          "mae": 20.02283563878011
+        },
+        {
+          "group": "demand_band",
+          "bin": "p50_p75",
+          "count": 177,
+          "mae": 21.840984196837276
+        },
+        {
+          "group": "demand_band",
+          "bin": "p75_p90",
+          "count": 95,
+          "mae": 35.16215531439586
+        },
+        {
+          "group": "demand_band",
+          "bin": "p90_plus",
+          "count": 62,
+          "mae": 48.6199886875316
+        }
+      ],
+      "xgboost": [
+        {
+          "group": "hour",
+          "bin": "0",
+          "count": 31,
+          "mae": 8.660215500862368
+        },
+        {
+          "group": "hour",
+          "bin": "1",
+          "count": 31,
+          "mae": 6.033754364136727
+        },
+        {
+          "group": "hour",
+          "bin": "2",
+          "count": 31,
+          "mae": 3.454384602365955
+        },
+        {
+          "group": "hour",
+          "bin": "3",
+          "count": 28,
+          "mae": 3.585951349564961
+        },
+        {
+          "group": "hour",
+          "bin": "4",
+          "count": 28,
+          "mae": 2.276550224849156
+        },
+        {
+          "group": "hour",
+          "bin": "5",
+          "count": 30,
+          "mae": 5.404370864232381
+        },
+        {
+          "group": "hour",
+          "bin": "6",
+          "count": 31,
+          "mae": 10.840409417306223
+        },
+        {
+          "group": "hour",
+          "bin": "7",
+          "count": 31,
+          "mae": 28.459477424621582
+        },
+        {
+          "group": "hour",
+          "bin": "8",
+          "count": 31,
+          "mae": 31.324123444095736
+        },
+        {
+          "group": "hour",
+          "bin": "9",
+          "count": 31,
+          "mae": 22.444640128843247
+        },
+        {
+          "group": "hour",
+          "bin": "10",
+          "count": 31,
+          "mae": 21.801706252559537
+        },
+        {
+          "group": "hour",
+          "bin": "11",
+          "count": 31,
+          "mae": 24.714832428962954
+        },
+        {
+          "group": "hour",
+          "bin": "12",
+          "count": 31,
+          "mae": 27.719289533553585
+        },
+        {
+          "group": "hour",
+          "bin": "13",
+          "count": 31,
+          "mae": 32.994830962150324
+        },
+        {
+          "group": "hour",
+          "bin": "14",
+          "count": 31,
+          "mae": 24.280279713292277
+        },
+        {
+          "group": "hour",
+          "bin": "15",
+          "count": 31,
+          "mae": 28.42460915350145
+        },
+        {
+          "group": "hour",
+          "bin": "16",
+          "count": 31,
+          "mae": 30.216612415928996
+        },
+        {
+          "group": "hour",
+          "bin": "17",
+          "count": 31,
+          "mae": 53.11569410754788
+        },
+        {
+          "group": "hour",
+          "bin": "18",
+          "count": 31,
+          "mae": 37.96669350900957
+        },
+        {
+          "group": "hour",
+          "bin": "19",
+          "count": 31,
+          "mae": 25.338861157817224
+        },
+        {
+          "group": "hour",
+          "bin": "20",
+          "count": 31,
+          "mae": 12.699390288322203
+        },
+        {
+          "group": "hour",
+          "bin": "21",
+          "count": 31,
+          "mae": 17.999405399445564
+        },
+        {
+          "group": "hour",
+          "bin": "22",
+          "count": 31,
+          "mae": 13.777338827809979
+        },
+        {
+          "group": "hour",
+          "bin": "23",
+          "count": 31,
+          "mae": 12.963428312732328
+        },
+        {
+          "group": "day_type",
+          "bin": "weekday",
+          "count": 497,
+          "mae": 20.504555536377836
+        },
+        {
+          "group": "day_type",
+          "bin": "weekend",
+          "count": 240,
+          "mae": 20.28185980717341
+        },
+        {
+          "group": "weather",
+          "bin": "1",
+          "count": 332,
+          "mae": 19.178094780588726
+        },
+        {
+          "group": "weather",
+          "bin": "2",
+          "count": 335,
+          "mae": 20.126440991439036
+        },
+        {
+          "group": "weather",
+          "bin": "3",
+          "count": 70,
+          "mae": 27.841789371626717
+        },
+        {
+          "group": "weather",
+          "bin": "4",
+          "count": 0,
+          "mae": null
+        },
+        {
+          "group": "demand_band",
+          "bin": "below_p25",
+          "count": 213,
+          "mae": 8.373680318815047
+        },
+        {
+          "group": "demand_band",
+          "bin": "p25_p50",
+          "count": 190,
+          "mae": 17.951629698903936
+        },
+        {
+          "group": "demand_band",
+          "bin": "p50_p75",
+          "count": 177,
+          "mae": 21.49796760688394
+        },
+        {
+          "group": "demand_band",
+          "bin": "p75_p90",
+          "count": 95,
+          "mae": 33.31872815583882
+        },
+        {
+          "group": "demand_band",
+          "bin": "p90_plus",
+          "count": 62,
+          "mae": 46.67076553836946
+        }
+      ]
+    }
+  }
+}

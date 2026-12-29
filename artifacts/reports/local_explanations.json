@@ -1,0 +1,565 @@
+{
+  "model": "xgboost",
+  "split": "validation",
+  "examples": [
+    {
+      "target_timestamp": "2012-10-01T00:00:00",
+      "features": {
+        "hour": 0.0,
+        "weekday": 0.0,
+        "month": 10.0,
+        "season": 4.0,
+        "holiday": 0.0,
+        "working_day": 1.0,
+        "weekend": 0.0,
+        "hour_sin": 0.0,
+        "hour_cos": 1.0,
+        "weekday_sin": 0.0,
+        "weekday_cos": 1.0,
+        "lag_1": 57.0,
+        "lag_2": 91.0,
+        "lag_3": 123.0,
+        "lag_24": 147.0,
+        "lag_48": 149.0,
+        "lag_168": 64.0,
+        "rolling_mean_3": 90.33333333333333,
+        "rolling_std_3": 33.0050501186159,
+        "rolling_min_3": 57.0,
+        "rolling_max_3": 123.0,
+        "rolling_mean_24": 287.0416666666667,
+        "rolling_std_24": 247.30573916346754,
+        "rolling_min_24": 7.0,
+        "rolling_max_24": 680.0,
+        "rolling_mean_168": 315.23214285714283,
+        "rolling_std_168": 260.09134676349544,
+        "rolling_min_168": 5.0,
+        "rolling_max_168": 967.0,
+        "temp_lag_1": 0.48,
+        "atemp_lag_1": 0.4697,
+        "hum_lag_1": 0.72,
+        "windspeed_lag_1": 0.0896,
+        "weathersit_lag_1": 1.0
+      },
+      "raw_prediction": 40.673492431640625,
+      "prediction": 40.673492431640625,
+      "clip_adjustment": 0.0,
+      "explanation": {
+        "status": "available",
+        "method": "shap",
+        "base_value": 191.8148956298828,
+        "numerical_adjustment": -3.0025839805603027e-06,
+        "contributions": [
+          {
+            "feature": "lag_1",
+            "value": -93.8121566772461
+          },
+          {
+            "feature": "lag_168",
+            "value": -22.2978458404541
+          },
+          {
+            "feature": "hour_cos",
+            "value": -18.373743057250977
+          },
+          {
+            "feature": "hour_sin",
+            "value": -5.308867454528809
+          },
+          {
+            "feature": "lag_3",
+            "value": -4.487192630767822
+          },
+          {
+            "feature": "lag_24",
+            "value": -3.7877652645111084
+          },
+          {
+            "feature": "lag_2",
+            "value": 3.603712558746338
+          },
+          {
+            "feature": "rolling_max_3",
+            "value": -3.4396142959594727
+          },
+          {
+            "feature": "weekday",
+            "value": -2.8599183559417725
+          },
+          {
+            "feature": "weathersit_lag_1",
+            "value": 2.3970248699188232
+          },
+          {
+            "feature": "rolling_min_3",
+            "value": -1.7854328155517578
+          },
+          {
+            "feature": "hour",
+            "value": 1.5034242868423462
+          },
+          {
+            "feature": "rolling_std_3",
+            "value": -1.254886507987976
+          },
+          {
+            "feature": "rolling_max_168",
+            "value": 1.2371785640716553
+          },
+          {
+            "feature": "rolling_mean_3",
+            "value": -1.1161870956420898
+          },
+          {
+            "feature": "rolling_mean_168",
+            "value": -1.0510801076889038
+          },
+          {
+            "feature": "rolling_std_168",
+            "value": 0.9802607297897339
+          },
+          {
+            "feature": "rolling_std_24",
+            "value": 0.9387545585632324
+          },
+          {
+            "feature": "weekday_sin",
+            "value": -0.859374463558197
+          },
+          {
+            "feature": "lag_48",
+            "value": -0.7736937403678894
+          },
+          {
+            "feature": "weekday_cos",
+            "value": -0.52522212266922
+          },
+          {
+            "feature": "rolling_mean_24",
+            "value": 0.50612872838974
+          },
+          {
+            "feature": "windspeed_lag_1",
+            "value": 0.4098469913005829
+          },
+          {
+            "feature": "temp_lag_1",
+            "value": -0.3847218453884125
+          },
+          {
+            "feature": "working_day",
+            "value": -0.34407326579093933
+          },
+          {
+            "feature": "weekend",
+            "value": -0.23724770545959473
+          },
+          {
+            "feature": "hum_lag_1",
+            "value": -0.22822825610637665
+          },
+          {
+            "feature": "rolling_min_24",
+            "value": 0.17017723619937897
+          },
+          {
+            "feature": "month",
+            "value": -0.16853424906730652
+          },
+          {
+            "feature": "atemp_lag_1",
+            "value": 0.16099733114242554
+          },
+          {
+            "feature": "rolling_min_168",
+            "value": 0.04545455053448677
+          },
+          {
+            "feature": "rolling_max_24",
+            "value": 0.02558889240026474
+          },
+          {
+            "feature": "holiday",
+            "value": -0.02352314256131649
+          },
+          {
+            "feature": "season",
+            "value": -0.0006405990570783615
+          }
+        ]
+      }
+    },
+    {
+      "target_timestamp": "2012-10-31T20:00:00",
+      "features": {
+        "hour": 20.0,
+        "weekday": 2.0,
+        "month": 10.0,
+        "season": 4.0,
+        "holiday": 0.0,
+        "working_day": 1.0,
+        "weekend": 0.0,
+        "hour_sin": -0.8660254037844386,
+        "hour_cos": 0.5000000000000001,
+        "weekday_sin": 0.9749279121818236,
+        "weekday_cos": -0.22252093395631434,
+        "lag_1": 410.0,
+        "lag_2": 584.0,
+        "lag_3": 723.0,
+        "lag_24": 81.0,
+        "lag_48": null,
+        "lag_168": 441.0,
+        "rolling_mean_3": 572.3333333333334,
+        "rolling_std_3": 156.82580569961482,
+        "rolling_min_3": 410.0,
+        "rolling_max_3": 723.0,
+        "rolling_mean_24": 212.08333333333334,
+        "rolling_std_24": 210.6940738455242,
+        "rolling_min_24": 3.0,
+        "rolling_max_24": 723.0,
+        "rolling_mean_168": 258.99242424242425,
+        "rolling_std_168": 223.15196944882086,
+        "rolling_min_168": 3.0,
+        "rolling_max_168": 886.0,
+        "temp_lag_1": 0.4,
+        "atemp_lag_1": 0.4091,
+        "hum_lag_1": 0.5,
+        "windspeed_lag_1": 0.194,
+        "weathersit_lag_1": 2.0
+      },
+      "raw_prediction": 278.6268005371094,
+      "prediction": 278.6268005371094,
+      "clip_adjustment": 0.0,
+      "explanation": {
+        "status": "available",
+        "method": "shap",
+        "base_value": 191.8148956298828,
+        "numerical_adjustment": -0.0001520887017250061,
+        "contributions": [
+          {
+            "feature": "lag_1",
+            "value": 118.53011322021484
+          },
+          {
+            "feature": "hour",
+            "value": -25.644893646240234
+          },
+          {
+            "feature": "lag_168",
+            "value": 24.371261596679688
+          },
+          {
+            "feature": "lag_24",
+            "value": -11.972906112670898
+          },
+          {
+            "feature": "hour_cos",
+            "value": -10.986750602722168
+          },
+          {
+            "feature": "rolling_min_3",
+            "value": 10.971198081970215
+          },
+          {
+            "feature": "lag_2",
+            "value": -9.852738380432129
+          },
+          {
+            "feature": "lag_3",
+            "value": -6.090620040893555
+          },
+          {
+            "feature": "temp_lag_1",
+            "value": -4.739812850952148
+          },
+          {
+            "feature": "rolling_mean_3",
+            "value": 4.481566429138184
+          },
+          {
+            "feature": "atemp_lag_1",
+            "value": -3.7522246837615967
+          },
+          {
+            "feature": "lag_48",
+            "value": -2.6439261436462402
+          },
+          {
+            "feature": "weathersit_lag_1",
+            "value": -2.591006278991699
+          },
+          {
+            "feature": "rolling_std_3",
+            "value": 2.3250303268432617
+          },
+          {
+            "feature": "rolling_max_3",
+            "value": 1.6905723810195923
+          },
+          {
+            "feature": "rolling_max_168",
+            "value": 1.1744182109832764
+          },
+          {
+            "feature": "weekday_sin",
+            "value": -0.9773627519607544
+          },
+          {
+            "feature": "rolling_std_168",
+            "value": 0.9504090547561646
+          },
+          {
+            "feature": "rolling_max_24",
+            "value": 0.9450322985649109
+          },
+          {
+            "feature": "hum_lag_1",
+            "value": 0.8188428282737732
+          },
+          {
+            "feature": "windspeed_lag_1",
+            "value": 0.7892370820045471
+          },
+          {
+            "feature": "working_day",
+            "value": -0.7849768400192261
+          },
+          {
+            "feature": "month",
+            "value": -0.662701427936554
+          },
+          {
+            "feature": "weekday",
+            "value": 0.4725945293903351
+          },
+          {
+            "feature": "hour_sin",
+            "value": -0.3128548562526703
+          },
+          {
+            "feature": "rolling_mean_24",
+            "value": 0.23745742440223694
+          },
+          {
+            "feature": "rolling_std_24",
+            "value": 0.14130890369415283
+          },
+          {
+            "feature": "rolling_mean_168",
+            "value": -0.11284950375556946
+          },
+          {
+            "feature": "weekday_cos",
+            "value": 0.10747389495372772
+          },
+          {
+            "feature": "season",
+            "value": 0.08973313122987747
+          },
+          {
+            "feature": "rolling_min_24",
+            "value": -0.06580100953578949
+          },
+          {
+            "feature": "rolling_min_168",
+            "value": -0.048812516033649445
+          },
+          {
+            "feature": "weekend",
+            "value": -0.03759181499481201
+          },
+          {
+            "feature": "holiday",
+            "value": -0.006362937390804291
+          }
+        ]
+      }
+    },
+    {
+      "target_timestamp": "2012-11-30T23:00:00",
+      "features": {
+        "hour": 23.0,
+        "weekday": 4.0,
+        "month": 11.0,
+        "season": 4.0,
+        "holiday": 0.0,
+        "working_day": 1.0,
+        "weekend": 0.0,
+        "hour_sin": -0.25881904510252157,
+        "hour_cos": 0.9659258262890681,
+        "weekday_sin": -0.433883739117558,
+        "weekday_cos": -0.9009688679024191,
+        "lag_1": 163.0,
+        "lag_2": 183.0,
+        "lag_3": 245.0,
+        "lag_24": 130.0,
+        "lag_48": 78.0,
+        "lag_168": 67.0,
+        "rolling_mean_3": 197.0,
+        "rolling_std_3": 42.755116652865496,
+        "rolling_min_3": 163.0,
+        "rolling_max_3": 245.0,
+        "rolling_mean_24": 237.0,
+        "rolling_std_24": 190.33700090377465,
+        "rolling_min_24": 3.0,
+        "rolling_max_24": 729.0,
+        "rolling_mean_168": 179.37125748502993,
+        "rolling_std_168": 166.06383919133063,
+        "rolling_min_168": 1.0,
+        "rolling_max_168": 729.0,
+        "temp_lag_1": 0.3,
+        "atemp_lag_1": 0.3333,
+        "hum_lag_1": 0.75,
+        "windspeed_lag_1": 0.0,
+        "weathersit_lag_1": 1.0
+      },
+      "raw_prediction": 116.71865844726562,
+      "prediction": 116.71865844726562,
+      "clip_adjustment": 0.0,
+      "explanation": {
+        "status": "available",
+        "method": "shap",
+        "base_value": 191.8148956298828,
+        "numerical_adjustment": -2.930406481027603e-06,
+        "contributions": [
+          {
+            "feature": "lag_168",
+            "value": -23.51628303527832
+          },
+          {
+            "feature": "hour_cos",
+            "value": -21.192794799804688
+          },
+          {
+            "feature": "lag_1",
+            "value": -15.405357360839844
+          },
+          {
+            "feature": "lag_24",
+            "value": -6.993741989135742
+          },
+          {
+            "feature": "hour_sin",
+            "value": -6.862078666687012
+          },
+          {
+            "feature": "hour",
+            "value": -3.08318829536438
+          },
+          {
+            "feature": "weathersit_lag_1",
+            "value": 2.195221185684204
+          },
+          {
+            "feature": "temp_lag_1",
+            "value": -1.7150484323501587
+          },
+          {
+            "feature": "lag_3",
+            "value": -1.6237884759902954
+          },
+          {
+            "feature": "lag_2",
+            "value": 1.5567402839660645
+          },
+          {
+            "feature": "weekday_cos",
+            "value": 1.1469417810440063
+          },
+          {
+            "feature": "lag_48",
+            "value": -1.1360243558883667
+          },
+          {
+            "feature": "rolling_max_24",
+            "value": 1.0844250917434692
+          },
+          {
+            "feature": "rolling_min_3",
+            "value": 0.9054182171821594
+          },
+          {
+            "feature": "weekday",
+            "value": 0.8663783073425293
+          },
+          {
+            "feature": "rolling_std_3",
+            "value": -0.8420785665512085
+          },
+          {
+            "feature": "windspeed_lag_1",
+            "value": 0.7019086480140686
+          },
+          {
+            "feature": "atemp_lag_1",
+            "value": -0.6292598843574524
+          },
+          {
+            "feature": "weekday_sin",
+            "value": -0.6225989460945129
+          },
+          {
+            "feature": "rolling_max_3",
+            "value": -0.46412867307662964
+          },
+          {
+            "feature": "rolling_std_24",
+            "value": 0.4330861568450928
+          },
+          {
+            "feature": "hum_lag_1",
+            "value": -0.3985903859138489
+          },
+          {
+            "feature": "working_day",
+            "value": 0.3320912718772888
+          },
+          {
+            "feature": "rolling_max_168",
+            "value": 0.2564413845539093
+          },
+          {
+            "feature": "rolling_mean_3",
+            "value": 0.2255522906780243
+          },
+          {
+            "feature": "rolling_mean_24",
+            "value": 0.21435825526714325
+          },
+          {
+            "feature": "month",
+            "value": -0.16776692867279053
+          },
+          {
+            "feature": "rolling_min_168",
+            "value": -0.14254458248615265
+          },
+          {
+            "feature": "rolling_mean_168",
+            "value": -0.10921461880207062
+          },
+          {
+            "feature": "weekend",
+            "value": -0.04655987024307251
+          },
+          {
+            "feature": "rolling_min_24",
+            "value": -0.03851153329014778
+          },
+          {
+            "feature": "season",
+            "value": -0.03220096603035927
+          },
+          {
+            "feature": "holiday",
+            "value": 0.012794881127774715
+          },
+          {
+            "feature": "rolling_std_168",
+            "value": -0.005831640679389238
+          }
+        ]
+      }
+    }
+  ],
+  "version": "bf-v1-7919e7570637"
+}

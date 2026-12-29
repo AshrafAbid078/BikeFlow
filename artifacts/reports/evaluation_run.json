@@ -1,0 +1,16 @@
+{
+  "status": "complete",
+  "selection_sha256": "1e49735bfbfc19b38ca4b9158a0222872849401337feec64868d3c0473170991",
+  "started_at": "2026-12-28T21:04:59Z",
+  "completed_at": "2026-12-28T21:05:00Z",
+  "candidate_order": [
+    "persistence",
+    "daily_naive",
+    "weekly_naive",
+    "ridge",
+    "random_forest",
+    "xgboost"
+  ],
+  "test_hours": 737,
+  "test_predictions": 4422
+}
