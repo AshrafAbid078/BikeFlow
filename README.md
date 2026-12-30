@@ -1,86 +1,156 @@
 # BikeFlow
 
-BikeFlow is a historical replay of hourly system-wide Capital Bikeshare
-demand. Choose an eligible December 2012 hour, inspect a one-hour forecast and
-its explanation, then reveal the recorded count and absolute error.
+### Explainable hourly bike-sharing demand forecasting
 
-**Local demo available.** The seven-page Next.js app connects to a FastAPI
-service backed by native PostgreSQL. [Phase 6 passed](PROJECT_PLAN.md#phase-6-integration-gate).
-Deployment is pending.
+BikeFlow is an interactive application for exploring system-wide bicycle rental
+demand, reviewing machine-learning forecasts and understanding the factors behind
+each prediction. It replays historical Capital Bikeshare observations from
+Washington, D.C., using the UCI Bike Sharing dataset.
 
-![Overview with historical rental totals and hourly demand](artifacts/ui/phase5/overview-1440.png)
+[Live application](https://bike-flow-one.vercel.app/) ·
+[API reference](https://bikeflow-api-jwjm.onrender.com/docs) ·
+[Verification workflow](https://github.com/AshrafAbid078/BikeFlow/actions/workflows/verify.yml)
 
-## Run locally
+![BikeFlow overview showing historical demand statistics and charts](assets/overview.png)
 
-Use Python 3.12.10, uv, Node.js 24 with npm and PostgreSQL 16. From the
-repository root, verify the existing release without training a new model.
+## Purpose
 
-```sh
-uv sync --locked --python 3.12.10
-uv run --locked python -m scripts.prepare_data
-uv run --locked --with-requirements requirements-shap.txt --with-requirements backend/requirements.txt python -m scripts.final_evaluation verify
-```
+Understanding when rental demand rises and falls can support bike-sharing
+operations and resource planning. BikeFlow demonstrates how time-series
+forecasting, model evaluation and explanations can support that analysis.
 
-1. [Create a local database and start the API](docs/SETUP.md#phase-4-api-and-postgresql).
-   The backend needs a private database URL and an allowed browser origin.
-2. In a separate terminal, [start the frontend](docs/SETUP.md#phase-5-frontend).
-   Visit `http://127.0.0.1:3000`, open Forecast, choose an eligible hour and run
-   the forecast. Select **Reveal actual** to compare with the recorded count.
-3. To verify the app with disposable storage, follow the
-   [integration instructions](docs/SETUP.md#phase-6-integration).
-   The runner creates its own local credentials.
+The application estimates total rentals for the next simulated hour. Its
+historical replay lets visitors compare a forecast with the recorded outcome
+after inspecting the prediction and its explanation. Results describe the
+2011–2012 dataset and the December 2012 replay period.
 
-## How replay works
+## Application
 
-At the start of each hour, the model uses known calendar facts and observations
-from completed hours. It assumes immediate reporting. As the replay advances,
-earlier December counts become valid history while the model stays frozen.
-XGBoost had the lowest October–November validation MAE among six experiments.
-The frozen release uses that selection for the December comparison.
+| Page | Function |
+|---|---|
+| Overview | Dataset coverage, rental statistics, demand trends and the selected model's test MAE |
+| Forecast | Eligible December hours, saved predictions, previous 48 hours and local explanations |
+| Analytics | Date, season and recorded-weather filters, daily trends and weekday–hour demand patterns |
+| Model Performance | Six-model comparison, split coverage, residuals and hourly errors |
+| Explainability | Global feature importance and contributions for a saved forecast |
+| History | Shared forecast records with date and model-version filters |
+| About | Data attribution, forecasting assumptions and limitations |
 
-| Split | Eligible hours | XGBoost MAE (rentals/hour) |
-|---|---:|---:|
-| Validation, Oct–Nov 2012 | 1,361 / 1,464 | 29.05 |
-| Test, Dec 2012 | 737 / 744 | 20.43 |
+Choose an eligible date and hour on Forecast, select **Run forecast**, then review
+the saved prediction and its drivers. **Reveal actual** retrieves the recorded
+rental count and absolute error. Reveal choices persist during navigation within
+the current tab and reset on reload or in a new tab.
 
-The [saved metrics](artifacts/reports/metrics.json) cover eligible hours only.
-A single holiday month and data ending in 2012 limit generalization to current demand.
+<img src="assets/forecast-mobile.png" alt="A saved BikeFlow forecast on a mobile screen with its actual value hidden" width="360">
 
-## Data
+## Forecasting methodology
 
-[UCI Bike Sharing](https://doi.org/10.24432/C5W894), Fanaee-T (2013),
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-Use the hourly data. Forecasts are system-wide and do not provide station-level
-or live demand. The demo design uses shared public forecast history.
+At the start of a dataset-local hour, the model uses known calendar information
+and observations from completed hours. Demand inputs include hourly, daily and
+weekly lags and rolling statistics. Weather inputs come from the previous hour.
+Completed observations are assumed to be available immediately.
 
-The [data audit](artifacts/reports/data_audit.json) records 17,379 observed hours
-and 165 missing hours across the 17,544-hour calendar grid. The
-[exploration notebook](notebooks/01_data_audit_eda.ipynb) covers Train only.
+Training uses observations through September 2012. Expanding chronological folds
+support hyperparameter selection within that period. October–November 2012
+validation results determine the champion. December 2012 provides the frozen
+final comparison and the application's replay window.
 
-## Repository layout
+The selected XGBoost model remains fixed throughout replay. Earlier completed
+December observations provide history for subsequent predictions. Predictions
+are clipped at zero, while SHAP contributions describe the raw model output.
+The explanation also records numerical reconciliation and clipping adjustments.
+Feature contributions describe the fitted model's behavior and do not establish
+causation.
+
+## Evaluation
+
+All six experiments share the same eligible timestamps within each comparison
+split. A scored hour requires a recorded target and demand observations exactly
+one hour, one day and one week earlier.
+
+| Split | Eligible hours | Calendar hours | XGBoost MAE |
+|---|---:|---:|---:|
+| Validation, October–November 2012 | 1,361 | 1,464 | 29.05 |
+| Test, December 2012 | 737 | 744 | 20.43 |
+
+December test results follow. MAE and RMSE are measured in rentals per hour.
+The champion was selected using validation performance.
+
+| Experiment | MAE | RMSE | WAPE |
+|---|---:|---:|---:|
+| Previous hour | 58.93 | 97.94 | 35.11% |
+| Previous day | 60.54 | 102.64 | 36.07% |
+| Previous week | 65.71 | 111.85 | 39.15% |
+| Ridge regression | 36.57 | 54.63 | 21.79% |
+| Random Forest | 21.71 | 33.77 | 12.93% |
+| **XGBoost** | **20.43** | **31.20** | **12.17%** |
+
+The repository includes the [evaluation metrics](artifacts/reports/metrics.json),
+[saved predictions](artifacts/reports/predictions.csv) and
+[model manifest](artifacts/model/manifest.json). These records identify the
+model version, dataset checksum, feature specification and artifact hashes.
+
+## System
+
+The Next.js frontend on Vercel communicates with a FastAPI service on Render.
+The API loads the verified model and historical dataset, performs inference and
+stores forecast snapshots in Neon PostgreSQL. A unique model-version and target-hour
+key makes repeated requests return the same saved forecast.
+
+| Component | Technology |
+|---|---|
+| Interface | Next.js, React, TypeScript, Tailwind CSS, Recharts |
+| API and persistence | FastAPI, SQLAlchemy, Alembic, PostgreSQL |
+| Forecasting and analysis | XGBoost, scikit-learn, pandas, NumPy, SHAP |
+| Automated verification | pytest, Playwright, Ruff, mypy, GitHub Actions |
+| Hosting | Vercel, Render, Neon |
+
+## Reliability
+
+Automated checks cover causal features, offline/API parity, report consistency,
+database migrations, concurrent requests, persistence and failure recovery.
+Browser checks cover forecast creation, explicit actual retrieval, tab-local
+reveal behavior and responsive navigation.
+
+The last verified release passed 142 Python/API tests and three automated browser
+tests, alongside lint, type checking and a production build. The deployed
+application also passed the forecast-and-reveal journey and seven-route checks
+at 360 and 1440 CSS pixels.
+
+## Repository
 
 | Directory | Contents |
 |---|---|
-| [backend/](backend/) | API, database migrations, dependency lock and integration tests |
-| [frontend/](frontend/) | Routes, shared components, typed API client and Playwright tests |
-| [ml/](ml/) | Data checks, feature construction, fitting, evaluation and explanations |
-| [scripts/](scripts/) | Reproducible data, model and native verification commands |
-| [tests/](tests/) | Python data, forecasting and release checks |
-| [notebooks/](notebooks/) | Data audit and forecasting lab |
-| [artifacts/](artifacts/) | Frozen model, reports, UI captures and verification evidence |
-| [docs/](docs/) | Setup, architecture, contracts, design and phase prompts |
+| `backend/` | API, database models, migrations and integration tests |
+| `frontend/` | Application pages, components and typed API client |
+| `ml/` | Data validation, causal features, model selection, evaluation and explanations |
+| `scripts/` | Data preparation, model verification and integration commands |
+| `tests/` | Data, forecasting and artifact checks |
+| `notebooks/` | Dataset analysis and forecasting examples |
+| `artifacts/model/` | Frozen champion and provenance manifest |
+| `artifacts/reports/` | Evaluation records, predictions and diagnostic plots |
+| `assets/` | Application screenshots |
 
-The setup command creates `data/raw/` locally. Git excludes downloaded data,
-private configuration, generated environments, build output and temporary reports.
+## Data and attribution
 
-## Project guide
+The UCI Bike Sharing dataset contains 17,379 observed hourly records across
+17,544 calendar hours from January 2011 through December 2012. The data audit
+identifies 165 missing hours. Missing observations retain their gap status.
 
-| Topic | Documents |
-|---|---|
-| Local setup | [PowerShell and Bash instructions](docs/SETUP.md) · [Environment settings](docs/SETUP.md#environment-settings) |
-| Scope and progress | [Requirements](REQUIREMENTS.md) · [Phase plan and evidence](PROJECT_PLAN.md) |
-| Forecasting | [ML protocol, selection and artifacts](docs/ML_DESIGN.md) |
-| Software | [Architecture](docs/ARCHITECTURE.md) · [API contract](docs/API_CONTRACT.md) |
-| User experience | [Application flow](docs/APPLICATION_FLOW.md) · [Page designs](docs/DESIGN.md) |
-| Verification | [Testing and CI](TESTING.md) |
-| Development | [Agent rules](AGENTS.md) · [Phase prompts](docs/PHASE_PROMPTS.md) |
+Hadi Fanaee-T (2013), *Bike Sharing*, UCI Machine Learning Repository.
+[Dataset DOI](https://doi.org/10.24432/C5W894) ·
+[CC BY 4.0 data license](https://creativecommons.org/licenses/by/4.0/)
+
+## Limitations
+
+Forecasts concern historical system-wide demand. Current conditions, individual
+stations and multi-hour horizons are outside the model's evaluated scope.
+Reported accuracy is conditional on eligible hours in one December test period.
+The immediate-reporting assumption may differ from operational data availability.
+
+Forecast history is shared publicly. Actual counts are historical public data.
+Free hosting may introduce a delay while the API resumes after inactivity.
+
+## Author
+
+[AshrafAbid078](https://github.com/AshrafAbid078)

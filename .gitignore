@@ -53,6 +53,17 @@ test-results/
 coverage/
 
 # Local tooling and OS files
+# Internal instructions, planning, setup notes and historical QA records
+/AGENTS.md
+/PROJECT_PLAN.md
+/REQUIREMENTS.md
+/TESTING.md
+/.agents/
+/.codex/
+/docs/
+/artifacts/ui/
+/artifacts/verification/
+
 *.log
 .idea/
 .vscode/
