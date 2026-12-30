@@ -8,7 +8,7 @@ Phase 1 using actual progress. Estimates are planning ranges, not measured effor
 ## Gates
 
 Each phase depends on approval of the preceding gate. Report evidence and stop.
-[Phase prompts](build-prompt.md) describe the work. [Testing](TESTING.md) defines
+[Phase prompts](docs/PHASE_PROMPTS.md) describe the work. [Testing](TESTING.md) defines
 the checks. A blocker report does not count as a passing check.
 
 | Phase | Hours | Gate evidence |
@@ -26,14 +26,16 @@ the checks. A blocker report does not count as a passing check.
 
 Phases 0-5 were approved by the instructions to continue through Phase 6.
 Phase 6 passed its integration gate on 2026-12-30. Phase 7 awaits approval.
+The [local repository review](#local-repository-review) covers the subsequent
+organization, configuration and regression checks.
 
 ## Phase 0 decisions and open risks
 
 - Freeze selection at the end of Phase 2. Score all six once in Phase 3. A forecast
-  assumes the previous hour was reported immediately. [ML design](ML_DESIGN.md)
+  assumes the previous hour was reported immediately. [ML design](docs/ML_DESIGN.md)
   specifies the common scoring index and eligibility checks.
 - Keep Reveal local to a tab and reset it on reload. Shared history holds snapshots.
-  The [API contract](API_CONTRACT.md) and [flow](APPLICATION_FLOW.md) define retries.
+  The [API contract](docs/API_CONTRACT.md) and [flow](docs/APPLICATION_FLOW.md) define retries.
 - Measure warm p95 for new inserts separately from repeat requests. Run integration
   checks with isolated native PostgreSQL. No cloud test database.
 - The workspace had no Git metadata during Phase 0. GitHub now holds the source
@@ -64,7 +66,7 @@ Confirm which deployment resources are authorized before publishing the demo.
   feature build time and search throughput.
 - uv created the project virtual environment from a shared lock. The raw file
   is generated under `data/raw/`, which is ignored. The saved audit and executed
-  notebook are review artifacts. See the [setup commands](README.md).
+  notebook are review artifacts. See the [setup commands](docs/SETUP.md).
 
 ## Phase 2 selection
 
@@ -119,7 +121,7 @@ hours in one holiday month.
   when the manifest recorded a null revision and source file checksums.
 - TreeSHAP checked all 1,361 eligible validation hours for the refitted model.
   The maximum numerical adjustment was 0.0006949008 rentals/hour. The new
-  [explanation field](API_CONTRACT.md) keeps that difference separate from
+  [explanation field](docs/API_CONTRACT.md) keeps that difference separate from
   SHAP feature values and clipping. The global summary and three local examples
   are saved with the model version.
 - Estimated remaining implementation effort is 40-56 hours for Phases 4-7.
@@ -352,3 +354,104 @@ remains available alongside the successful rerun.
 Deployment, hosted service checks and the trusted proxy configuration belong to
 Phase 7. WSL was absent locally. The POSIX evidence comes from the verified
 Ubuntu GitHub Actions run. Phase 4–6 work is on `codex/phase6-integration` for review.
+
+## Local repository review
+
+On 2026-12-30 the requested scope covered the local project through Phase 6.
+Designs, contracts, prompts and setup instructions now live in `docs/`.
+The requirements, plan, testing guide and agent entry point remain at the root.
+The README links the [setup guide](docs/SETUP.md), including the separate backend
+and frontend templates. Training code, the frozen lock and the model bundle
+remain at their recorded paths. Only documentation paths changed in the agent rules and skills.
+
+### Changed files
+
+- Moved `API_CONTRACT.md`, `APPLICATION_FLOW.md`, `DESIGN.md` and `ML_DESIGN.md`
+  to `docs/`. Moved `system-arch.md` and `build-prompt.md` to
+  `docs/ARCHITECTURE.md` and `docs/PHASE_PROMPTS.md`.
+- Separated `docs/SETUP.md` from `README.md`. Updated `AGENTS.md`,
+  `REQUIREMENTS.md`, `TESTING.md`, `PROJECT_PLAN.md` and the API, frontend,
+  causal features and model evaluation skill files under `.agents/skills/`.
+- Added `.editorconfig` and `backend/.env.example`. Updated `.gitignore` and
+  `frontend/.env.example`.
+- Updated `scripts/integration.py`, `scripts/prepare_data.py` and
+  `frontend/smoke/replay.spec.ts`. Added `backend/tests/test_integration_runner.py`
+  and `artifacts/verification/local-review-latency.json`.
+- Sorted imports in `tests/test_explain.py`, `tests/test_features.py`,
+  `tests/test_prepare_data.py` and `tests/test_selection.py`.
+
+### Checks on Windows
+
+Python commands below used `uv run --locked --with-requirements requirements-shap.txt --with-requirements backend/requirements.txt`
+unless a different environment is specified. The native runners used
+`--pg-bin $pgBin` with PostgreSQL 16.16. Python was 3.12.10, uv 0.13.9,
+Node.js 24.19.0 and npm 12.0.2.
+
+| Check | Observed evidence |
+|---|---|
+| `git ls-files -co --exclude-standard`, `git fsck --no-dangling`, `git diff --check` and inline Python file checks | Inspected the original 135-file inventory and checked all 140 final project files. Parsed Python, JSON, TOML, notebooks and CSV structure, decoded all 18 PNGs and checked 85 local Markdown links and anchors. Repository integrity and whitespace checks passed. |
+| `git check-ignore --no-index` and `git ls-files -ci --exclude-standard` | Confirmed 22 private or generated paths ignored and 12 templates, locks, release and project paths retained. No tracked file matched the ignore rules. The first PowerShell pipeline sent carriage returns in file names. Passing the paths as arguments resolved the probe. |
+| Local working file and Git object pattern scan, `rg` on production source and browser output | The database URL pattern matched the runtime-generated temporary test URL in `scripts/test_backend.py`. No embedded credential found in the scanned patterns, no backend URL markers in static client assets, no mock production data, unfinished markers or container definitions found. |
+| `uv lock --check`, `uv pip check`, `python -m scripts.final_evaluation verify`, SHA-256 comparison | The base environment's 67 packages were compatible. Verified release `bf-v1-7919e7570637`, all 18 payloads, all 17 recorded source files and the dataset. |
+| `uv run --locked python -m scripts.prepare_data --output artifacts/reproduction/hour.csv --report artifacts/reproduction/audit.json`, `Get-FileHash` | Fresh UCI download and regenerated audit matched both local references byte for byte. |
+| `uv run --locked python -m nbconvert --to notebook --execute --output-dir artifacts/reproduction --ExecutePreprocessor.timeout=120 notebooks/01_data_audit_eda.ipynb notebooks/02_forecasting_lab.ipynb` | Both notebooks ran in full, four and seven code cells respectively. PyZMQ used its additional Windows selector thread and issued a nonfatal warning. Original notebooks stayed unchanged. |
+| `uv run --env-file backend/.env.example` with locked dependencies, then a temporary populated copy and guarded `upgrade(..., test=True)` | Blank URL and local CORS settings checked. A disposable cluster passed migration with the populated file. A backslash path produced “No environment file found” in uv. The forward slash form passed and is documented. |
+| `python -m pytest -q backend/tests/test_integration_runner.py` and `python -m scripts.test_backend --pg-bin $pgBin -- --tb=short --junitxml=artifacts/integration/review-tests.xml` | Three focused tests and **142 total tests passed** in the full run (31.67 s). Includes isolated native migrations, causality, parity, report checks, concurrency and recovery. The added regressions cover frontend environment filtering, occupied ports and failed cleanup invalidating a pass. |
+| `ruff check --isolated --select F,E4,E7,E9 ml scripts tests backend`, `ruff format --isolated --check backend scripts/integration.py scripts/test_backend.py`, `python -m mypy --explicit-package-bases --ignore-missing-imports --follow-imports=silent backend/app scripts/integration.py` | CI lint passed, 20 files passed the format check and mypy 2.5.0 passed all 12 targeted modules. The broader Ruff scan dropped from 17 findings to 10, all in checksum-pinned sources. |
+| `npm.cmd audit`, `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd run build` in `frontend/` | No npm advisories reported. Lint, strict types and the production build passed for all seven pages. |
+| `python -m scripts.integration smoke --pg-bin $pgBin` with `BIKEFLOW_BROWSER_CHANNEL=msedge` | Three Playwright tests passed on Edge using the isolated API and production build. Covered the saved forecast journey, reveal and retry, stale requests, keyboard navigation, heading focus and document width across all seven routes at 360 and 1440 px. |
+| Fresh Windows snapshot using current project files without ignored output | `uv sync --locked --python 3.12.10`, `scripts.prepare_data --local-file` with the verified CSV, `scripts.final_evaluation verify`, `npm.cmd ci --no-fund`, typecheck, build and all three browser tests passed. The temporary workspace was removed. |
+| `python -m scripts.integration latency --pg-bin $pgBin --report artifacts/integration/review-latency.json` | All 210 requests succeeded with explanations. New forecasts had median 27.50 ms, p95 47.44 ms and maximum 85.23 ms. Repeats had median 10.91 ms, p95 16.13 ms and maximum 21.46 ms. Minimum spacing was 2.10007 s. An independent Python check verified group sizes, statuses, timestamps, summary statistics and the 1,000 ms threshold against the [saved request log](artifacts/verification/local-review-latency.json). |
+
+The latency run used the updated measurement logic before the launcher was
+extracted into a function. Other local checks ran during that measurement.
+The final launcher was exercised by both smoke runs. The prior Phase 6 timing
+remains the original gate evidence. The review did not change inference.
+
+### Findings and limits
+
+The browser runner inherited backend settings through npm and filtered only
+one variable for Next.js. Both now receive the same filtered environment.
+The smoke runner rejects occupied ports and Playwright blocks other origins.
+The first expanded smoke run reported “Route is already handled” on the
+deliberately delayed request and counted the Next.js route announcer as an
+application alert. The request filter now intercepts only disallowed destinations
+and the alert check covers the application main region. All three tests then passed.
+
+Broader Ruff findings remain in the frozen inputs (seven import-order findings,
+one exception boundary, one adjacent-pair iteration and one UTC alias).
+Changing those sources would break their provenance checks. npm warned that
+ESLint 9.39.5 is unsupported. A dependency upgrade was deferred to a separate
+compatibility review. The source revision at training remains unknown as
+recorded in the manifest.
+
+No model selection, refit or December benchmark was repeated. The Phase 5
+visual and contrast evidence remains in place. No separate screen reader or
+new axe audit ran during this review, which changed no production UI.
+No cloud resources, persistent demo database, remote CI run, merge or deployment
+were requested for this local review. The Ubuntu evidence above applies to
+the earlier tested revision. This workstation has no WSL.
+
+## Persistent local database — 2026-12-30
+
+After the local review, the user authorized a persistent database. Native
+PostgreSQL 16.16 now stores it outside the checkout. See the
+[Windows restart instructions](docs/SETUP.md#existing-portable-windows-database).
+
+- Ran `initdb --auth=scram-sha-256` with a temporary password file, then
+  `pg_ctl -w start` and `psql -X -w -v ON_ERROR_STOP=1`. Created `bikeflow`
+  owned by `bikeflow_app`. The application login has no superuser, role
+  creation or database creation rights and cannot connect to `postgres`.
+- `git check-ignore -v backend/.env` confirmed the private configuration is
+  ignored and `git ls-files backend/.env` returned no tracked path. `Get-Acl`
+  verified private access rules on the settings, administrator file and cluster home.
+- Ran `uv run --locked --env-file backend/.env --with-requirements requirements-shap.txt --with-requirements backend/requirements.txt python -m backend.app.migrate`
+  twice. SQL checks confirmed revision `0001_replay` and tables
+  `alembic_version`, `model_versions` and `forecasts`.
+- `pg_isready`, `pg_ctl status` and `Get-NetTCPConnection` confirmed a running
+  server listening only on 127.0.0.1 port 5432. FastAPI TestClient returned
+  HTTP 200 for health, readiness, history and eligibility with the expected
+  local CORS origin. Startup registered `bf-v1-7919e7570637`.
+- Left history empty. No forecast insert, outage simulation or test suite
+  ran against the persistent database. Those checks use disposable clusters.
+  No automatic startup, operating system reboot or cloud deployment was performed.

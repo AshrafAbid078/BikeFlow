@@ -1,6 +1,6 @@
+import random
 from datetime import datetime, timedelta
 from hashlib import sha256
-import random
 
 import numpy as np
 import pandas as pd
@@ -8,13 +8,29 @@ import pytest
 from threadpoolctl import threadpool_limits
 
 from ml import data
-from ml.features import FEATURE_NAMES, WEATHER_COLUMNS, build_features, features_for_hour
+from ml.features import (
+    FEATURE_NAMES,
+    WEATHER_COLUMNS,
+    build_features,
+    features_for_hour,
+)
 from ml.metrics import benchmark, clip_predictions, demand_thresholds, segment_scores
 from ml.models import (
-    BASELINE_LAGS, LEARNED_MODELS, MODEL_ORDER, SEED, fit_model, make_model,
-    predict_raw, trial_configurations,
+    BASELINE_LAGS,
+    LEARNED_MODELS,
+    MODEL_ORDER,
+    SEED,
+    fit_model,
+    make_model,
+    predict_raw,
+    trial_configurations,
 )
-from ml.selection import build_scoring_indexes, choose_champion, choose_trial, read_selection_data
+from ml.selection import (
+    build_scoring_indexes,
+    choose_champion,
+    choose_trial,
+    read_selection_data,
+)
 from ml.splits import FOLDS, VALIDATION_END, fit_index
 
 

@@ -3,10 +3,10 @@ name: bikeflow-model-eval
 description: Use when training, tuning, comparing, evaluating or explaining BikeFlow forecasting models.
 ---
 
-1. Follow the splits, folds and eligibility rules in ML_DESIGN.md exactly.
+1. Follow the splits, folds and eligibility rules in docs/ML_DESIGN.md exactly.
 2. Fit imputers, encoders and scalers inside each training partition only.
 3. Compare baselines and models on identical timestamps; report coverage.
-4. Use the exact search budgets and validation tie-breaks in ML_DESIGN.md. Save
+4. Use the exact search budgets and validation tie-breaks in docs/ML_DESIGN.md. Save
    selection.json and its checksum before final scoring.
 5. Verify the freeze, refit learned pipelines and score all six once on the same test
    hours. Earlier actuals become history only. Never reselect or update fitted state.

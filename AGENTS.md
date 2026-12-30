@@ -4,8 +4,8 @@ Historical one-hour-ahead bike demand forecasting replay (UCI Bike Sharing, 2011
 
 ## Read before working
 `REQUIREMENTS.md`, `PROJECT_PLAN.md`, then the design doc for the current task.
-Prompts for each phase are in `build-prompt.md`. Use `TESTING.md` for evidence and
-`API_CONTRACT.md` for request, response and error shapes.
+Prompts for each phase are in `docs/PHASE_PROMPTS.md`. Use `TESTING.md` for evidence and
+`docs/API_CONTRACT.md` for request, response and error shapes.
 
 ## Hard rules
 - No Docker, Compose, containers or Kubernetes, including CI service containers.

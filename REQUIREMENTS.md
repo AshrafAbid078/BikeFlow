@@ -10,7 +10,7 @@ At the start of dataset-local hour `t`, predict rentals in `[t, t+1h)`. Assume z
 reporting delay for completed hours, including demand and weather at `t-1h`. Actual
 systems may have delays. During December replay, each completed hour becomes available
 as history for later forecasts. The fitted model and preprocessing stay frozen.
-[ML design](ML_DESIGN.md) defines the information boundary, eligibility and evaluation.
+[ML design](docs/ML_DESIGN.md) defines the information boundary, eligibility and evaluation.
 
 ## Users
 
@@ -35,7 +35,7 @@ as history for later forecasts. The fitted model and preprocessing stay frozen.
 F3 controls the forecast interaction. Historical data is public. Analytics, aggregate KPIs,
 evaluation plots and the prior observations of a later forecast can include realized
 demand. They do not reveal a forecast in History or change the model. See
-[application flow](APPLICATION_FLOW.md) for reload and retry behavior.
+[application flow](docs/APPLICATION_FLOW.md) for reload and retry behavior.
 
 ## Constraints and scope
 

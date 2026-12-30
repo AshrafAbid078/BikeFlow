@@ -1,6 +1,6 @@
-from hashlib import sha256
 import json
 import sys
+from hashlib import sha256
 
 from ml import data
 from scripts import prepare_data

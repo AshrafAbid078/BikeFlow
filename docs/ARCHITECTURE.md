@@ -52,7 +52,7 @@ flowchart LR
 
 1. Load configuration once. Backend variables are `DATABASE_URL`, `CORS_ORIGINS`,
    `ARTIFACT_DIR` and `DATA_PATH`. The frontend receives only `NEXT_PUBLIC_API_BASE_URL`.
-   Isolated integration tests use `TEST_DATABASE_URL` as described in [Testing](TESTING.md).
+   Isolated integration tests use `TEST_DATABASE_URL` as described in [Testing](../TESTING.md).
 2. Accept only a trusted locally generated release. Before deserializing any model,
    check manifest format and schema version, recompute payload and dataset checksums,
    verify the version ID, source schema, feature names, order and types, and match

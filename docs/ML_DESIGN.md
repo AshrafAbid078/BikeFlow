@@ -17,8 +17,8 @@ Phase 1 pins the upstream `hour.csv` SHA-256 and validates its raw header, sourc
 calendar consistency and ordered rows before building the grid. Reject unordered
 sources. The audit records checks on the canonical CSV and reports missing runs
 as inclusive dataset-local bounds. The Train notebook parses rows up through
-2012-09-30 and leaves missing counts unfilled. See [setup](README.md) and the
-[data audit](artifacts/reports/data_audit.json).
+2012-09-30 and leaves missing counts unfilled. See [setup](SETUP.md) and the
+[data audit](../artifacts/reports/data_audit.json).
 
 ## Prediction and eligibility
 
@@ -196,7 +196,7 @@ source Git commit, data checksum and hashes for every payload file. Exclude the 
 from its own checksums. Record the source revision before training. Never invent a Git
 commit. If working outside Git, record a null revision and an ordered source-file hash
 inventory, and flag the provenance limitation. Use only locally generated, trusted
-bundles. See [runtime checks](system-arch.md) for startup and recovery.
+bundles. See [runtime checks](ARCHITECTURE.md) for startup and recovery.
 
 The approved Phase 2 lock remains the base of the reference runtime. The pinned
 SHAP layer in `requirements-shap.txt` supplies explanation dependencies. Both

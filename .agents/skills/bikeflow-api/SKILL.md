@@ -3,7 +3,7 @@ name: bikeflow-api
 description: Use when building or changing BikeFlow's FastAPI endpoints, database models or migrations.
 ---
 
-1. Follow API_CONTRACT.md for schemas and errors, system-arch.md for storage and recovery.
+1. Follow docs/API_CONTRACT.md for schemas and errors, docs/ARCHITECTURE.md for storage and recovery.
 2. Thin routes; logic in services; Pydantic schemas for every response.
 3. Load model, manifest and data in the lifespan; fail `/ready` on any mismatch.
 4. SQLAlchemy 2 sessions per request, rollback on error, Alembic for schema changes.

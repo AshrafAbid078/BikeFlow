@@ -16,7 +16,7 @@ record design decisions, risks and open questions. Do not write application code
 
 ## Phase 1 — data
 
-Use $bikeflow-causal-features and ML_DESIGN.md. Create a pinned Python environment,
+Use $bikeflow-causal-features and docs/ML_DESIGN.md. Create a pinned Python environment,
 download script with local override, integrity checks, hourly grid, schema and gap
 tests and `notebooks/01_data_audit_eda.ipynb`. Save the audit report. Restrict
 modeling EDA to Train. Record setup commands, source provenance and a revised estimate.
@@ -25,7 +25,7 @@ modeling EDA to Train. Record setup commands, source provenance and a revised es
 
 Use $bikeflow-causal-features and $bikeflow-model-eval. Implement the shared builder,
 causality and gap tests first. Follow the exact search budget, expanding folds and
-selection order in ML_DESIGN.md. Save trials, validation predictions, coverage and
+selection order in docs/ML_DESIGN.md. Save trials, validation predictions, coverage and
 the six-row comparison. Freeze selection.json and log its checksum before Phase 3.
 Do not use December outcomes for any decision.
 
@@ -39,15 +39,15 @@ the comparison and limitations without changing the selection.
 
 ## Phase 4 — backend
 
-Use $bikeflow-api. Implement system-arch.md, API_CONTRACT.md and APPLICATION_FLOW.md
+Use $bikeflow-api. Implement docs/ARCHITECTURE.md, docs/API_CONTRACT.md and docs/APPLICATION_FLOW.md
 with FastAPI, SQLAlchemy and Alembic. Follow TESTING.md database isolation rules.
 Check schemas, artifact recovery, persistence, concurrent duplicates, reveal,
 all error codes and offline/API parity. Update setup instructions.
 
 ## Phase 5 — frontend
 
-Use $bikeflow-frontend. Implement all seven DESIGN.md routes with the typed API
-contract and tab-local behavior in APPLICATION_FLOW.md. Verify keyboard use and states.
+Use $bikeflow-frontend. Implement all seven docs/DESIGN.md routes with the typed API
+contract and tab-local behavior in docs/APPLICATION_FLOW.md. Verify keyboard use and states.
 Use Playwright MCP at 360 and 1440 px and save named screenshots. Run lint, types
 and production build. Document any missing tools and fallback evidence.
 

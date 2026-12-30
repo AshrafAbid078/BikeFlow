@@ -3,7 +3,7 @@ name: bikeflow-causal-features
 description: Use when loading BikeFlow data or creating or changing lag, rolling, weather or calendar features.
 ---
 
-1. Read ML_DESIGN.md.
+1. Read docs/ML_DESIGN.md.
 2. Validate, sort and reindex to a full hourly grid before any shift. Never fill targets.
 3. Demand features: `shift(k)`; rolling: `shift(1).rolling(w, min_periods=ceil(0.75*w))`.
 4. Weather: previous hour only. No bfill, centered windows or future interpolation.

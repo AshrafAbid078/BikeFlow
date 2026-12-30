@@ -1,7 +1,7 @@
 # BikeFlow API contract
 
 This is the v1 design. Examples use request inputs and response shapes, with no claimed
-dataset results. [Architecture](system-arch.md) defines persistence and startup.
+dataset results. [Architecture](ARCHITECTURE.md) defines persistence and startup.
 [ML design](ML_DESIGN.md) defines scoring and explanations.
 
 ## Conventions

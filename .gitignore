@@ -1,20 +1,39 @@
-# Local environment and downloaded data
+# Private configuration and local credentials
 .env
 .env.*
+*.env
+.envrc
 !.env.example
-data/raw/
+*.pem
+*.key
+*.p12
+*.pfx
+.pgpass
+pgpass.conf
+*.dump
+*.sql.gz
+pgdata/
+
+# Downloaded data and disposable runs. Keep the verified release in Git.
+/data/raw/
+/artifacts/reproduction/
+/artifacts/integration/
+bikeflow-integration-*/
+bikeflow-pg-tests-*/
+.native-temp/
 
 # Python and notebooks
 .venv/
 .venv-*/
+venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
-artifacts/integration/
-bikeflow-integration-*/
-.native-temp/
+*.egg-info/
+build/
+dist/
 .coverage
 .coverage.*
 htmlcov/
@@ -27,9 +46,16 @@ node_modules/
 /frontend/next-env.d.ts
 *.tsbuildinfo
 .vercel/
+.playwright-mcp/
 playwright-report/
+blob-report/
 test-results/
+coverage/
 
-# OS files
+# Local tooling and OS files
+*.log
+.idea/
+.vscode/
 .DS_Store
 Thumbs.db
+Desktop.ini

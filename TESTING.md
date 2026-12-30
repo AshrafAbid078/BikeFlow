@@ -71,14 +71,14 @@ Never fall back to `DATABASE_URL`. Validate this guard before migrations or writ
 Use isolated transactions or a fresh per-job database for concurrent commits.
 Never reset a developer database or use a cloud database for tests.
 
-Run the Phase 4 suite with the [native test runner](README.md#guarded-integration-tests).
+Run the Phase 4 suite with the [native test runner](docs/SETUP.md#guarded-integration-tests).
 The runner uses temporary credentials and stops its cluster on exit. It runs the ML
 tests and backend integration tests together. It also verifies a forecast round trip
 over actual loopback HTTP and exercises database process recovery.
 
 - Apply all migrations to an empty test database, check current revision and repeat
   upgrade without schema changes. Verify required indexes and the unique constraint.
-- Exercise every route in [API contract](API_CONTRACT.md), each error code, filter
+- Exercise every route in [API contract](docs/API_CONTRACT.md), each error code, filter
   combination, empty and final pages, sort ties, maximum bounds and invalid inputs.
   Check that unexpected failures return safe envelopes and roll back writes.
 - Send two simultaneous creates for one unseen version and hour. Require one 201,
@@ -93,7 +93,7 @@ over actual loopback HTTP and exercises database process recovery.
 
 ## Browser and accessibility
 
-In Phase 5 use Playwright MCP on all seven routes in [Design](DESIGN.md) at 360 and
+In Phase 5 use Playwright MCP on all seven routes in [Design](docs/DESIGN.md) at 360 and
 1440 CSS px. Save named screenshots by route and width. Check keyboard-only navigation,
 focus restoration, chart text equivalents, contrast, reduced motion and page overflow.
 Exercise loading, empty, failed and retry states using isolated test conditions.
@@ -104,6 +104,9 @@ bundle and production frontend build. Pick a returned eligible hour, run, inspec
 reveal, navigate to History and Explainability, reload, then check a fresh tab starts
 hidden. Ensure no actual request precedes Reveal. Test stale date responses and a failed
 reveal followed by retry. Keep test-only fixtures out of production builds.
+The smoke suite also checks heading focus, keyboard navigation, visible errors
+and page width on all seven routes at 360 and 1440 CSS px. Use the isolated
+test build on ports 3010 and 8010. Browser requests to other origins are blocked.
 
 ## Warm local latency protocol
 
@@ -136,7 +139,7 @@ readiness before migrations. Stop the cluster at job end, including after failur
 Use no deployment credentials or external database.
 
 The workflow is `.github/workflows/verify.yml`. Run the local commands in the
-[Phase 6 guide](README.md#phase-6-integration) to reproduce browser smoke and
+[Phase 6 guide](docs/SETUP.md#phase-6-integration) to reproduce browser smoke and
 latency. `scripts/integration.py` owns the temporary native cluster and service
 processes. `frontend/smoke/replay.spec.ts` uses the real API for its assertions.
 Backend typing runs with mypy 2.5.0 and explicit package bases. The frozen ML

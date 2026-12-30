@@ -2,10 +2,10 @@
 
 import argparse
 import csv
-from io import BytesIO
 import json
-from pathlib import Path
 import sys
+from io import BytesIO
+from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.request import urlopen
 from zipfile import BadZipFile, ZipFile
@@ -79,14 +79,15 @@ def audit_hour_csv(payload: bytes) -> dict:
 
 def write_atomic(path: Path, payload: bytes) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    handle = NamedTemporaryFile(dir=path.parent, prefix=f".{path.name}.", delete=False)
-    pending = Path(handle.name)
+    pending = None
     try:
-        with handle:
+        with NamedTemporaryFile(dir=path.parent, prefix=f".{path.name}.", delete=False) as handle:
+            pending = Path(handle.name)
             handle.write(payload)
         pending.replace(path)
     finally:
-        pending.unlink(missing_ok=True)
+        if pending is not None:
+            pending.unlink(missing_ok=True)
 
 
 def main() -> int:

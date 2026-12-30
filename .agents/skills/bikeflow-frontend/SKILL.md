@@ -3,7 +3,7 @@ name: bikeflow-frontend
 description: Use when building or changing BikeFlow's Next.js pages, components, charts or API client.
 ---
 
-1. Read DESIGN.md, APPLICATION_FLOW.md and API_CONTRACT.md.
+1. Read docs/DESIGN.md, docs/APPLICATION_FLOW.md and docs/API_CONTRACT.md.
 2. App Router, TypeScript strict, Tailwind, Recharts, one typed API client.
 3. Build shared shell, card, chart container and state components first.
 4. No mock or hardcoded data in production code.
