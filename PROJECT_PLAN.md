@@ -455,3 +455,24 @@ PostgreSQL 16.16 now stores it outside the checkout. See the
 - Left history empty. No forecast insert, outage simulation or test suite
   ran against the persistent database. Those checks use disposable clusters.
   No automatic startup, operating system reboot or cloud deployment was performed.
+
+## GitHub verification after local review — 2026-12-30
+
+Published the reviewed changes to `codex/phase6-integration` at
+[f2526b2](https://github.com/AshrafAbid078/BikeFlow/commit/f2526b29131c76c118f7898bd44bbc7665818c5e).
+[Native integration run 52770251197](https://github.com/AshrafAbid078/BikeFlow/actions/runs/52770251197)
+completed successfully on Ubuntu 24.04. The GitHub Actions job logs confirmed
+the following results for that revision.
+
+| Command or check | Result |
+|---|---|
+| `git diff --cached --check`, `git check-ignore -v backend/.env`, staged file scan and SHA-256 comparison | No whitespace problems or private credentials detected in the 29 changes. Both public templates were included. All 18 bundle payloads and 17 original source hashes matched. |
+| `git push origin HEAD:refs/heads/codex/phase6-integration`, `git ls-remote --heads origin` and GitHub Actions run metadata | Remote branch and tested SHA matched. A case-sensitive check of the committed tree resolved 86 local links across 18 Markdown files. |
+| Locked environment setup, `scripts.prepare_data` and `scripts.final_evaluation verify` | Downloaded the source and verified the frozen XGBoost bundle `bf-v1-7919e7570637`. |
+| `python -m scripts.test_backend --pg-bin /usr/lib/postgresql/16/bin -- --junitxml=artifacts/integration/tests.xml` | 142 tests passed in 20.25 seconds with disposable PostgreSQL. |
+| Workflow Ruff rules and mypy, `npm ci`, `npm run lint`, `npm run typecheck`, `npm run build` | Passed. Mypy covered 12 source files. npm reported zero vulnerabilities. |
+| `python -m scripts.integration smoke --pg-bin /usr/lib/postgresql/16/bin` | Three Chromium tests passed in 4.6 seconds. The workflow uploaded the `native-integration-evidence` artifact. |
+
+The local latency evidence above still applies. CI does not rerun the local timing
+protocol or the frozen December benchmark. This update covers branch publication
+and verification only. Merge and deployment remain pending.
