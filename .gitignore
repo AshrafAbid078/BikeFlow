@@ -14,6 +14,7 @@ __pycache__/
 .mypy_cache/
 artifacts/integration/
 bikeflow-integration-*/
+.native-temp/
 .coverage
 .coverage.*
 htmlcov/

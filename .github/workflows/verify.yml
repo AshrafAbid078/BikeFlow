@@ -36,6 +36,8 @@ jobs:
           npm --version
           /usr/lib/postgresql/16/bin/postgres --version
           uv --version
+          mkdir -p "$GITHUB_WORKSPACE/.native-temp"
+          echo "TMPDIR=$GITHUB_WORKSPACE/.native-temp" >> "$GITHUB_ENV"
       - name: Reproduce locked Python environment and data
         run: |
           uv sync --locked --python 3.12.10

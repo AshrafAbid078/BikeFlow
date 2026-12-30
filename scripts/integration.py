@@ -253,8 +253,27 @@ def main():
                         process.wait(timeout=20)
                 for handle in handles:
                     handle.close()
+                if not report["passed"]:
+                    for name in ("api", "frontend"):
+                        log_path = work / f"{name}.log"
+                        if log_path.exists():
+                            content = log_path.read_text(errors="replace")
+                            if "url" in locals():
+                                content = content.replace(url, "[database URL]")
+                                content = content.replace(
+                                    guarded.password or "<unset>", "[credential]"
+                                )
+                            (target.parent / f"{args.mode}-{name}.log").write_text(
+                                content, encoding="utf-8"
+                            )
                 cluster.stop()
-    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
+    except (
+        OSError,
+        ValueError,
+        RuntimeError,
+        http.client.HTTPException,
+        subprocess.SubprocessError,
+    ) as error:
         report["error_kind"] = type(error).__name__
         print(f"Integration failed ({type(error).__name__}).", file=sys.stderr)
     target.write_text(
