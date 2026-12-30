@@ -1,0 +1,1720 @@
+{
+  "mode": "latency",
+  "passed": true,
+  "timestamp": "2026-12-30T13:51:48.211717+00:00",
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+  "python": "3.12.10",
+  "model_version": "bf-v1-7919e7570637",
+  "postgresql": "16",
+  "worker_count": 1,
+  "reload": false,
+  "pacing_seconds": 2.1,
+  "client": "http.client.HTTPConnection",
+  "versions": {
+    "fastapi": "0.170.3",
+    "sqlalchemy": "2.0.59",
+    "psycopg": "3.3.11",
+    "uvicorn": "0.58.0",
+    "numpy": "2.6.0",
+    "pandas": "2.2.3",
+    "xgboost-cpu": "3.1.3",
+    "shap": "0.54.1"
+  },
+  "requests": [
+    {
+      "group": "warmup",
+      "hour": "2012-12-01T00:00:00",
+      "status": 201,
+      "duration_ms": 45.45120010152459,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "warmup",
+      "hour": "2012-12-01T01:00:00",
+      "status": 201,
+      "duration_ms": 63.620800152421,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "warmup",
+      "hour": "2012-12-01T02:00:00",
+      "status": 201,
+      "duration_ms": 63.34360013715923,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "warmup",
+      "hour": "2012-12-01T03:00:00",
+      "status": 201,
+      "duration_ms": 72.77259998954833,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "warmup",
+      "hour": "2012-12-01T04:00:00",
+      "status": 201,
+      "duration_ms": 69.75299981422722,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "warmup",
+      "hour": "2012-12-01T05:00:00",
+      "status": 201,
+      "duration_ms": 70.94769994728267,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "warmup",
+      "hour": "2012-12-01T06:00:00",
+      "status": 201,
+      "duration_ms": 61.05450005270541,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "warmup",
+      "hour": "2012-12-01T07:00:00",
+      "status": 201,
+      "duration_ms": 73.15699988976121,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "warmup",
+      "hour": "2012-12-01T08:00:00",
+      "status": 201,
+      "duration_ms": 93.18680013529956,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "warmup",
+      "hour": "2012-12-01T09:00:00",
+      "status": 201,
+      "duration_ms": 68.8732999842614,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-01T10:00:00",
+      "status": 201,
+      "duration_ms": 58.337399968877435,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-01T11:00:00",
+      "status": 201,
+      "duration_ms": 53.464800119400024,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-01T12:00:00",
+      "status": 201,
+      "duration_ms": 63.29560000449419,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-01T13:00:00",
+      "status": 201,
+      "duration_ms": 58.65019978955388,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-01T14:00:00",
+      "status": 201,
+      "duration_ms": 59.04139997437596,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-01T15:00:00",
+      "status": 201,
+      "duration_ms": 55.35610020160675,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-01T16:00:00",
+      "status": 201,
+      "duration_ms": 67.95609998516738,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-01T17:00:00",
+      "status": 201,
+      "duration_ms": 66.14000000990927,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-01T18:00:00",
+      "status": 201,
+      "duration_ms": 57.89479985833168,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-01T19:00:00",
+      "status": 201,
+      "duration_ms": 63.02800006233156,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-01T20:00:00",
+      "status": 201,
+      "duration_ms": 74.90230002440512,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-01T21:00:00",
+      "status": 201,
+      "duration_ms": 82.7844999730587,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-01T22:00:00",
+      "status": 201,
+      "duration_ms": 38.81089994683862,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-01T23:00:00",
+      "status": 201,
+      "duration_ms": 58.400699868798256,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-02T00:00:00",
+      "status": 201,
+      "duration_ms": 92.96589996665716,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-02T01:00:00",
+      "status": 201,
+      "duration_ms": 59.86550007946789,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-02T02:00:00",
+      "status": 201,
+      "duration_ms": 41.84069996699691,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-02T03:00:00",
+      "status": 201,
+      "duration_ms": 54.399099899455905,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-02T04:00:00",
+      "status": 201,
+      "duration_ms": 44.17290003038943,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-02T05:00:00",
+      "status": 201,
+      "duration_ms": 64.47209999896586,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-02T06:00:00",
+      "status": 201,
+      "duration_ms": 52.75829997844994,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-02T07:00:00",
+      "status": 201,
+      "duration_ms": 49.47339999489486,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-02T08:00:00",
+      "status": 201,
+      "duration_ms": 71.22409995645285,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-02T09:00:00",
+      "status": 201,
+      "duration_ms": 66.00210000760853,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-02T10:00:00",
+      "status": 201,
+      "duration_ms": 58.21550008840859,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-02T11:00:00",
+      "status": 201,
+      "duration_ms": 79.47580004110932,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-02T12:00:00",
+      "status": 201,
+      "duration_ms": 40.671100141480565,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-02T13:00:00",
+      "status": 201,
+      "duration_ms": 35.79079988412559,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-02T14:00:00",
+      "status": 201,
+      "duration_ms": 67.170400172472,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-02T15:00:00",
+      "status": 201,
+      "duration_ms": 53.217400098219514,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-02T16:00:00",
+      "status": 201,
+      "duration_ms": 40.83610000088811,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-02T17:00:00",
+      "status": 201,
+      "duration_ms": 49.97839988209307,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-02T18:00:00",
+      "status": 201,
+      "duration_ms": 60.17419998534024,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-02T19:00:00",
+      "status": 201,
+      "duration_ms": 50.876100081950426,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-02T20:00:00",
+      "status": 201,
+      "duration_ms": 40.303600020706654,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-02T21:00:00",
+      "status": 201,
+      "duration_ms": 55.80480000935495,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-02T22:00:00",
+      "status": 201,
+      "duration_ms": 55.74340000748634,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-02T23:00:00",
+      "status": 201,
+      "duration_ms": 42.62950015254319,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-03T00:00:00",
+      "status": 201,
+      "duration_ms": 64.42179996520281,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-03T01:00:00",
+      "status": 201,
+      "duration_ms": 33.54520001448691,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-03T02:00:00",
+      "status": 201,
+      "duration_ms": 76.431900030002,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-03T03:00:00",
+      "status": 201,
+      "duration_ms": 60.56410004384816,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-03T04:00:00",
+      "status": 201,
+      "duration_ms": 53.797699976712465,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-03T05:00:00",
+      "status": 201,
+      "duration_ms": 57.826099917292595,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-03T06:00:00",
+      "status": 201,
+      "duration_ms": 61.64430011995137,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-03T07:00:00",
+      "status": 201,
+      "duration_ms": 41.092999977990985,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-03T08:00:00",
+      "status": 201,
+      "duration_ms": 61.727300053462386,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-03T09:00:00",
+      "status": 201,
+      "duration_ms": 37.774400087073445,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-03T10:00:00",
+      "status": 201,
+      "duration_ms": 40.21720006130636,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-03T11:00:00",
+      "status": 201,
+      "duration_ms": 47.24710015580058,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-03T12:00:00",
+      "status": 201,
+      "duration_ms": 52.020500181242824,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-03T13:00:00",
+      "status": 201,
+      "duration_ms": 79.88640014082193,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-03T14:00:00",
+      "status": 201,
+      "duration_ms": 64.65119984932244,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-03T15:00:00",
+      "status": 201,
+      "duration_ms": 94.82100000604987,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-03T16:00:00",
+      "status": 201,
+      "duration_ms": 105.68500007502735,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-03T17:00:00",
+      "status": 201,
+      "duration_ms": 82.89159997366369,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-03T18:00:00",
+      "status": 201,
+      "duration_ms": 46.990100061520934,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-03T19:00:00",
+      "status": 201,
+      "duration_ms": 43.39140001684427,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-03T20:00:00",
+      "status": 201,
+      "duration_ms": 70.75019995681942,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-03T21:00:00",
+      "status": 201,
+      "duration_ms": 59.74310007877648,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-03T22:00:00",
+      "status": 201,
+      "duration_ms": 44.7607000824064,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-03T23:00:00",
+      "status": 201,
+      "duration_ms": 38.07539981789887,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-04T00:00:00",
+      "status": 201,
+      "duration_ms": 45.58490007184446,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-04T01:00:00",
+      "status": 201,
+      "duration_ms": 54.99130021780729,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-04T02:00:00",
+      "status": 201,
+      "duration_ms": 35.01629992388189,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-04T03:00:00",
+      "status": 201,
+      "duration_ms": 93.8929000403732,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-04T04:00:00",
+      "status": 201,
+      "duration_ms": 58.5869001224637,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-04T05:00:00",
+      "status": 201,
+      "duration_ms": 67.100599873811,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-04T06:00:00",
+      "status": 201,
+      "duration_ms": 55.05089997313917,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-04T07:00:00",
+      "status": 201,
+      "duration_ms": 43.94869995303452,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-04T08:00:00",
+      "status": 201,
+      "duration_ms": 66.28890009596944,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-04T09:00:00",
+      "status": 201,
+      "duration_ms": 39.1440000385046,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-04T10:00:00",
+      "status": 201,
+      "duration_ms": 38.096100091934204,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-04T11:00:00",
+      "status": 201,
+      "duration_ms": 53.24519984424114,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-04T12:00:00",
+      "status": 201,
+      "duration_ms": 49.26869994960725,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-04T13:00:00",
+      "status": 201,
+      "duration_ms": 72.11609999649227,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-04T14:00:00",
+      "status": 201,
+      "duration_ms": 63.19059990346432,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-04T15:00:00",
+      "status": 201,
+      "duration_ms": 48.941100016236305,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-04T16:00:00",
+      "status": 201,
+      "duration_ms": 47.2876001149416,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-04T17:00:00",
+      "status": 201,
+      "duration_ms": 40.121500147506595,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-04T18:00:00",
+      "status": 201,
+      "duration_ms": 50.13910005800426,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-04T19:00:00",
+      "status": 201,
+      "duration_ms": 60.49730000086129,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-04T20:00:00",
+      "status": 201,
+      "duration_ms": 55.18519994802773,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-04T21:00:00",
+      "status": 201,
+      "duration_ms": 42.83799999393523,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-04T22:00:00",
+      "status": 201,
+      "duration_ms": 66.41660002060235,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-04T23:00:00",
+      "status": 201,
+      "duration_ms": 62.15639994479716,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-05T00:00:00",
+      "status": 201,
+      "duration_ms": 41.19029990397394,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-05T01:00:00",
+      "status": 201,
+      "duration_ms": 136.7160000372678,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-05T02:00:00",
+      "status": 201,
+      "duration_ms": 79.54029995016754,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-05T03:00:00",
+      "status": 201,
+      "duration_ms": 40.700600016862154,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-05T04:00:00",
+      "status": 201,
+      "duration_ms": 86.05869999155402,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-05T05:00:00",
+      "status": 201,
+      "duration_ms": 51.71260004863143,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-05T06:00:00",
+      "status": 201,
+      "duration_ms": 65.447699977085,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-05T07:00:00",
+      "status": 201,
+      "duration_ms": 31.752899987623096,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-05T08:00:00",
+      "status": 201,
+      "duration_ms": 66.02409994229674,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-05T09:00:00",
+      "status": 201,
+      "duration_ms": 54.26839995197952,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-05T10:00:00",
+      "status": 201,
+      "duration_ms": 42.81530017033219,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-05T11:00:00",
+      "status": 201,
+      "duration_ms": 69.85899992287159,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-05T12:00:00",
+      "status": 201,
+      "duration_ms": 51.46069987677038,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "new",
+      "hour": "2012-12-05T13:00:00",
+      "status": 201,
+      "duration_ms": 50.958599895238876,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-01T10:00:00",
+      "status": 200,
+      "duration_ms": 13.74029996804893,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-01T11:00:00",
+      "status": 200,
+      "duration_ms": 12.339700013399124,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-01T12:00:00",
+      "status": 200,
+      "duration_ms": 13.606799999251962,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-01T13:00:00",
+      "status": 200,
+      "duration_ms": 14.718000078573823,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-01T14:00:00",
+      "status": 200,
+      "duration_ms": 13.415500055998564,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-01T15:00:00",
+      "status": 200,
+      "duration_ms": 13.52280005812645,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-01T16:00:00",
+      "status": 200,
+      "duration_ms": 10.483399964869022,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-01T17:00:00",
+      "status": 200,
+      "duration_ms": 12.383599998429418,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-01T18:00:00",
+      "status": 200,
+      "duration_ms": 15.972699970006943,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-01T19:00:00",
+      "status": 200,
+      "duration_ms": 8.958099875599146,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-01T20:00:00",
+      "status": 200,
+      "duration_ms": 18.064399948343635,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-01T21:00:00",
+      "status": 200,
+      "duration_ms": 10.38009999319911,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-01T22:00:00",
+      "status": 200,
+      "duration_ms": 10.343099944293499,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-01T23:00:00",
+      "status": 200,
+      "duration_ms": 19.983500009402633,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-02T00:00:00",
+      "status": 200,
+      "duration_ms": 9.475700091570616,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-02T01:00:00",
+      "status": 200,
+      "duration_ms": 9.116699919104576,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-02T02:00:00",
+      "status": 200,
+      "duration_ms": 11.62449992261827,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-02T03:00:00",
+      "status": 200,
+      "duration_ms": 10.800700169056654,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-02T04:00:00",
+      "status": 200,
+      "duration_ms": 31.664500012993813,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-02T05:00:00",
+      "status": 200,
+      "duration_ms": 10.3388000279665,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-02T06:00:00",
+      "status": 200,
+      "duration_ms": 17.050799913704395,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-02T07:00:00",
+      "status": 200,
+      "duration_ms": 17.712200060486794,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-02T08:00:00",
+      "status": 200,
+      "duration_ms": 13.02940002642572,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-02T09:00:00",
+      "status": 200,
+      "duration_ms": 13.335299910977483,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-02T10:00:00",
+      "status": 200,
+      "duration_ms": 12.647999916225672,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-02T11:00:00",
+      "status": 200,
+      "duration_ms": 15.067999949678779,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-02T12:00:00",
+      "status": 200,
+      "duration_ms": 14.82639997266233,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-02T13:00:00",
+      "status": 200,
+      "duration_ms": 14.603900024667382,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-02T14:00:00",
+      "status": 200,
+      "duration_ms": 14.515700051560998,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-02T15:00:00",
+      "status": 200,
+      "duration_ms": 14.046000083908439,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-02T16:00:00",
+      "status": 200,
+      "duration_ms": 13.121000025421381,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-02T17:00:00",
+      "status": 200,
+      "duration_ms": 12.010599952191114,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-02T18:00:00",
+      "status": 200,
+      "duration_ms": 22.259699879214168,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-02T19:00:00",
+      "status": 200,
+      "duration_ms": 23.57399999164045,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-02T20:00:00",
+      "status": 200,
+      "duration_ms": 11.652099899947643,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-02T21:00:00",
+      "status": 200,
+      "duration_ms": 14.163499930873513,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-02T22:00:00",
+      "status": 200,
+      "duration_ms": 12.36089994199574,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-02T23:00:00",
+      "status": 200,
+      "duration_ms": 13.659499818459153,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-03T00:00:00",
+      "status": 200,
+      "duration_ms": 13.247199822217226,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-03T01:00:00",
+      "status": 200,
+      "duration_ms": 10.39479998871684,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-03T02:00:00",
+      "status": 200,
+      "duration_ms": 15.500699868425727,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-03T03:00:00",
+      "status": 200,
+      "duration_ms": 9.296299889683723,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-03T04:00:00",
+      "status": 200,
+      "duration_ms": 9.781300090253353,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-03T05:00:00",
+      "status": 200,
+      "duration_ms": 15.05579985678196,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-03T06:00:00",
+      "status": 200,
+      "duration_ms": 9.223199915140867,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-03T07:00:00",
+      "status": 200,
+      "duration_ms": 8.0741997808218,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-03T08:00:00",
+      "status": 200,
+      "duration_ms": 12.108399998396635,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-03T09:00:00",
+      "status": 200,
+      "duration_ms": 9.095600107684731,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-03T10:00:00",
+      "status": 200,
+      "duration_ms": 21.36919996701181,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-03T11:00:00",
+      "status": 200,
+      "duration_ms": 10.226699989289045,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-03T12:00:00",
+      "status": 200,
+      "duration_ms": 12.616199906915426,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-03T13:00:00",
+      "status": 200,
+      "duration_ms": 12.505799997597933,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-03T14:00:00",
+      "status": 200,
+      "duration_ms": 16.794599825516343,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-03T15:00:00",
+      "status": 200,
+      "duration_ms": 11.976100038737059,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-03T16:00:00",
+      "status": 200,
+      "duration_ms": 13.950000051409006,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-03T17:00:00",
+      "status": 200,
+      "duration_ms": 10.26010001078248,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-03T18:00:00",
+      "status": 200,
+      "duration_ms": 8.206099970266223,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-03T19:00:00",
+      "status": 200,
+      "duration_ms": 10.857700137421489,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-03T20:00:00",
+      "status": 200,
+      "duration_ms": 15.244700014591217,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-03T21:00:00",
+      "status": 200,
+      "duration_ms": 17.098600044846535,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-03T22:00:00",
+      "status": 200,
+      "duration_ms": 14.765399973839521,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-03T23:00:00",
+      "status": 200,
+      "duration_ms": 24.599999887868762,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-04T00:00:00",
+      "status": 200,
+      "duration_ms": 43.73859986662865,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-04T01:00:00",
+      "status": 200,
+      "duration_ms": 26.203300105407834,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-04T02:00:00",
+      "status": 200,
+      "duration_ms": 11.760600144043565,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-04T03:00:00",
+      "status": 200,
+      "duration_ms": 11.54029997996986,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-04T04:00:00",
+      "status": 200,
+      "duration_ms": 16.00549998693168,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-04T05:00:00",
+      "status": 200,
+      "duration_ms": 56.553700007498264,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-04T06:00:00",
+      "status": 200,
+      "duration_ms": 22.90669991634786,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-04T07:00:00",
+      "status": 200,
+      "duration_ms": 10.146999964490533,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-04T08:00:00",
+      "status": 200,
+      "duration_ms": 14.019299997016788,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-04T09:00:00",
+      "status": 200,
+      "duration_ms": 11.350100161507726,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-04T10:00:00",
+      "status": 200,
+      "duration_ms": 19.611800089478493,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-04T11:00:00",
+      "status": 200,
+      "duration_ms": 10.193099966272712,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-04T12:00:00",
+      "status": 200,
+      "duration_ms": 16.270900145173073,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-04T13:00:00",
+      "status": 200,
+      "duration_ms": 28.88339990749955,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-04T14:00:00",
+      "status": 200,
+      "duration_ms": 14.063599985092878,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-04T15:00:00",
+      "status": 200,
+      "duration_ms": 16.835200134664774,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-04T16:00:00",
+      "status": 200,
+      "duration_ms": 16.468599904328585,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-04T17:00:00",
+      "status": 200,
+      "duration_ms": 12.763999868184328,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-04T18:00:00",
+      "status": 200,
+      "duration_ms": 18.917999928817153,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-04T19:00:00",
+      "status": 200,
+      "duration_ms": 9.308000095188618,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-04T20:00:00",
+      "status": 200,
+      "duration_ms": 6.31879991851747,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-04T21:00:00",
+      "status": 200,
+      "duration_ms": 7.679099915549159,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-04T22:00:00",
+      "status": 200,
+      "duration_ms": 6.842499831691384,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-04T23:00:00",
+      "status": 200,
+      "duration_ms": 11.666900012642145,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-05T00:00:00",
+      "status": 200,
+      "duration_ms": 15.138200018554926,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-05T01:00:00",
+      "status": 200,
+      "duration_ms": 11.357000097632408,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-05T02:00:00",
+      "status": 200,
+      "duration_ms": 13.593900017440319,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-05T03:00:00",
+      "status": 200,
+      "duration_ms": 7.81280011869967,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-05T04:00:00",
+      "status": 200,
+      "duration_ms": 12.722700135782361,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-05T05:00:00",
+      "status": 200,
+      "duration_ms": 14.521399978548288,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-05T06:00:00",
+      "status": 200,
+      "duration_ms": 10.747000109404325,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-05T07:00:00",
+      "status": 200,
+      "duration_ms": 8.151799906045198,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-05T08:00:00",
+      "status": 200,
+      "duration_ms": 13.726600212976336,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-05T09:00:00",
+      "status": 200,
+      "duration_ms": 13.586399843916297,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-05T10:00:00",
+      "status": 200,
+      "duration_ms": 15.144000062718987,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-05T11:00:00",
+      "status": 200,
+      "duration_ms": 14.338900102302432,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-05T12:00:00",
+      "status": 200,
+      "duration_ms": 14.738800004124641,
+      "explanation": "available",
+      "valid": true
+    },
+    {
+      "group": "repeat",
+      "hour": "2012-12-05T13:00:00",
+      "status": 200,
+      "duration_ms": 10.26879996061325,
+      "explanation": "available",
+      "valid": true
+    }
+  ],
+  "failure_count": 0,
+  "minimum_start_spacing_seconds": 2.100079600000754,
+  "new": {
+    "count": 100,
+    "median_ms": 55.54975010454655,
+    "p95_ms": 86.05869999155402,
+    "maximum_ms": 136.7160000372678
+  },
+  "repeat": {
+    "count": 100,
+    "median_ms": 13.375399983488023,
+    "p95_ms": 24.599999887868762,
+    "maximum_ms": 56.553700007498264
+  }
+}

@@ -24,9 +24,8 @@ the checks. A blocker report does not count as a passing check.
 
 ## Status
 
-Phases 0-4 were approved by the instructions to continue through Phase 5.
-Phase 5 passed its frontend gate on 2026-12-30 and awaits approval. Phases 6-7
-are pending.
+Phases 0-5 were approved by the instructions to continue through Phase 6.
+Phase 6 passed its integration gate on 2026-12-30. Phase 7 awaits approval.
 
 ## Phase 0 decisions and open risks
 
@@ -295,3 +294,61 @@ build and browser checks passed after these corrections.
   reload and separate tabs, and persisted forecast lookup.
 - Warm local latency, POSIX setup verification and remote CI were outside the
   Phase 5 gate and remain in Phase 6. Hosting and deployment remain in Phase 7.
+
+## Phase 6 integration gate
+
+The checked-in Playwright smoke journey runs against the production frontend,
+the verified model and a fresh native PostgreSQL cluster. The integration
+wrapper runs migrations under the dedicated database guard, starts the services
+and stops them and PostgreSQL on completion. The native GitHub Actions workflow
+uses Ubuntu 24.04, Python 3.12.10, Node.js 24.19.0 and PostgreSQL 16. It installs
+from locks, masks generated database credentials and uploads test reports and
+failure screenshots. Its cluster directories are within the runner workspace.
+
+### Evidence on 2026-12-30
+
+| Check | Observed result |
+|---|---|
+| `python -m scripts.integration latency --pg-bin <native PostgreSQL bin>` under the locked backend and SHAP environment | Passed on the Windows workstation with native PostgreSQL 16.16. All 210 requests succeeded with available explanations. Ten warm-up inserts preceded 100 new inserts and 100 identical retries. The minimum start spacing was 2.10008 s. The [saved report](artifacts/verification/phase6-latency-local.json) includes every duration, response status, explanation status, environment and version. |
+| New forecast latency | Median 55.55 ms, nearest-rank p95 86.06 ms, maximum 136.72 ms. The p95 is below 1,000 ms. |
+| Repeated forecast latency | Median 13.38 ms, nearest-rank p95 24.60 ms, maximum 56.55 ms. Each response matched its saved insert snapshot. |
+| `python -m scripts.integration smoke --pg-bin <native PostgreSQL bin>` with `BIKEFLOW_BROWSER_CHANNEL=msedge` | Passed locally. Verified a real 201 response, persisted forecast, a failed actual lookup then retry, no actual request before Reveal, same-tab History reveal, saved Explainability, hidden actual after reload and in a new tab, and stale eligibility cancellation. |
+| `python -m scripts.test_backend --pg-bin <native PostgreSQL bin> -- --tb=short --junitxml=artifacts/integration/tests.xml` | 139 ML and API tests passed locally after the typing changes, in 58.69 s. |
+| `python -m mypy --explicit-package-bases --ignore-missing-imports --follow-imports=silent backend/app scripts/integration.py` with mypy 2.5.0 | Passed for all 12 targeted backend and integration modules. Missing third-party type stubs and imported ML implementation bodies are outside this check. |
+| `ruff check --isolated --select F,E4,E7,E9 ml scripts tests backend`, `npm run lint`, `npm run typecheck`, `npm run build` | Passed locally. These checks also run in CI. |
+| Fresh Windows clone of the integration branch | `uv sync --locked --python 3.12.10`, data preparation, bundle verification, `npm ci`, frontend build and the real browser smoke passed from a clean directory. |
+| Native Linux CI | [Run 52764737785](https://github.com/AshrafAbid078/BikeFlow/actions/runs/52764737785) passed the clean checkout, dependency setup, original UCI download, frozen bundle verification, all 139 tests, Python lint and typing, frontend lint, typing and production build, Chromium smoke, and evidence upload. The [saved CI record](artifacts/verification/phase6-ci.json) identifies verified revision `81deeca`. This provides POSIX setup and an API/browser round trip on the hosted native runner. |
+| Integrity and source scan | All 18 frozen payload hashes and 17 original source hashes matched. Reviewed tracked source for credential patterns, container files and broken local document links. Generated environments and integration scratch output remain ignored. |
+
+The first latency invocation exposed `HTTPConnection` lacking a context manager.
+A minimal standard-library probe confirmed it, and `contextlib.closing` now owns
+the connection. The first frontend smoke type check found that an option locator
+could include generic elements. It now reads their `value` attributes. Mypy first
+reported duplicate namespace paths, resolved with explicit package bases, then
+reported eight response-construction annotation errors. Explicit Pydantic
+validation and the optional explainer annotation resolved those while preserving
+the validated API output.
+
+The first Linux CI attempt failed during PostgreSQL startup. Explicitly placing
+Unix sockets in the temporary cluster resolved that run. Startup diagnostics now
+include the native command and server log tail while excluding password lines.
+The original failed [run 52764298204](https://github.com/AshrafAbid078/BikeFlow/actions/runs/52764298204)
+remains available alongside the successful rerun.
+
+### Acceptance matrix
+
+| Criterion | Phase 6 evidence and status |
+|---|---|
+| A1 | Passed through the full causal feature and prediction-invariance tests. |
+| A2 | Passed API input and prediction parity tests against the frozen reference. |
+| A3 | Passed saved common-index and six-model report verification without refitting or rescoring December. |
+| A4 | Passed artifact checks and the Phase 5 real-data value traces, retained by the smoke journey. |
+| A5 | Phase 5 seven-route, keyboard and 360/1440 px browser evidence retained. |
+| A6 | Passed ML/API tests, migrations, lint, backend and frontend type checks, production build and browser smoke locally and on native Linux CI. |
+| A7 | Passed local new-forecast p95 at 86.06 ms under the complete pacing protocol. |
+| A8 | Passed clean Windows and POSIX setup with data download, artifact verification and forecast round trip. |
+| A9 | Passed persistence, concurrent duplicates, explicit actual lookup, failed reveal/retry, tab navigation, reload and separate-tab checks. |
+
+Deployment, hosted service checks and the trusted proxy configuration belong to
+Phase 7. WSL was absent locally. The POSIX evidence comes from the verified
+Ubuntu GitHub Actions run. Phase 4–6 work is on `codex/phase6-integration` for review.

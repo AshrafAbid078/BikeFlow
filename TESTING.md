@@ -135,6 +135,13 @@ empty test database, then supply only the guarded test URL to test services. Che
 readiness before migrations. Stop the cluster at job end, including after failure.
 Use no deployment credentials or external database.
 
+The workflow is `.github/workflows/verify.yml`. Run the local commands in the
+[Phase 6 guide](README.md#phase-6-integration) to reproduce browser smoke and
+latency. `scripts/integration.py` owns the temporary native cluster and service
+processes. `frontend/smoke/replay.spec.ts` uses the real API for its assertions.
+Backend typing runs with mypy 2.5.0 and explicit package bases. The frozen ML
+dependencies retain their original lock and hash inventory.
+
 Run backend and ML unit tests, artifact checks, database integration, lint, typing,
 frontend checks, production build and the browser smoke journey. Upload sanitized
 reports and failure screenshots. A missing prerequisite fails the relevant job.
