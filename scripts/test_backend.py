@@ -60,6 +60,12 @@ class NativePostgres:
                 check=False,
             )
         if result.returncode:
+            for log_name in (f"{name}.log", "server.log"):
+                log_path = self.root / log_name
+                if log_path.exists():
+                    for line in log_path.read_text(errors="replace").splitlines()[-12:]:
+                        if "password" not in line.lower():
+                            print(line, file=sys.stderr)
             raise RuntimeError(
                 f"Native {name} failed with exit code {result.returncode}."
             )
@@ -72,7 +78,8 @@ class NativePostgres:
             "-l",
             str(self.root / "server.log"),
             "-o",
-            f"-h 127.0.0.1 -p {self.port}",
+            f"-h 127.0.0.1 -p {self.port}"
+            + (f" -k {self.root}" if os.name != "nt" else ""),
             "-w",
             "-t",
             "30",
