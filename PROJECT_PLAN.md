@@ -27,7 +27,8 @@ the checks. A blocker report does not count as a passing check.
 Phases 0-5 were approved by the instructions to continue through Phase 6.
 Phase 6 passed its integration gate on 2026-12-30. Phase 7 awaits approval.
 The [local repository review](#local-repository-review) covers the subsequent
-organization, configuration and regression checks.
+organization, configuration and regression checks. The reviewed changes
+are now [on main](#publication-to-main).
 
 ## Phase 0 decisions and open risks
 
@@ -353,7 +354,7 @@ remains available alongside the successful rerun.
 
 Deployment, hosted service checks and the trusted proxy configuration belong to
 Phase 7. WSL was absent locally. The POSIX evidence comes from the verified
-Ubuntu GitHub Actions run. Phase 4–6 work is on `codex/phase6-integration` for review.
+Ubuntu GitHub Actions run. Phases 4–6 were reviewed on `codex/phase6-integration`.
 
 ## Local repository review
 
@@ -474,5 +475,16 @@ the following results for that revision.
 | `python -m scripts.integration smoke --pg-bin /usr/lib/postgresql/16/bin` | Three Chromium tests passed in 4.6 seconds. The workflow uploaded the `native-integration-evidence` artifact. |
 
 The local latency evidence above still applies. CI does not rerun the local timing
-protocol or the frozen December benchmark. This update covers branch publication
-and verification only. Merge and deployment remain pending.
+protocol or the frozen December benchmark.
+
+## Publication to main
+
+On 2026-12-30, [integration run 52770844766](https://github.com/AshrafAbid078/BikeFlow/actions/runs/52770844766)
+passed for `bb509d3`, including 142 Python and API tests and three Chromium tests.
+`git fetch origin main codex/phase6-integration` and `git rev-list --left-right --count`
+confirmed six incoming commits and no divergence. After `git diff --check`,
+`git merge --ff-only bb509d3` and `git push origin main:main` advanced `main`
+from `e591711` to `bb509d3` without rewriting history. `git ls-remote` confirmed
+the published revision and [the main workflow](https://github.com/AshrafAbid078/BikeFlow/actions/runs/52771539971)
+ran on that same revision. Only environment templates were tracked.
+Deployment and hosted verification remain outside this update.
