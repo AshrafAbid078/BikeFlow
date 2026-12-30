@@ -12,6 +12,8 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
+artifacts/integration/
+bikeflow-integration-*/
 .coverage
 .coverage.*
 htmlcov/
@@ -21,6 +23,7 @@ htmlcov/
 node_modules/
 /frontend/.next/
 /frontend/out/
+/frontend/next-env.d.ts
 *.tsbuildinfo
 .vercel/
 playwright-report/

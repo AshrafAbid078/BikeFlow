@@ -24,8 +24,9 @@ the checks. A blocker report does not count as a passing check.
 
 ## Status
 
-Phases 0-2 were approved by the instructions to start and continue. Phase 3
-passed its gate and awaits approval. Phases 4-7 are pending.
+Phases 0-4 were approved by the instructions to continue through Phase 5.
+Phase 5 passed its frontend gate on 2026-12-30 and awaits approval. Phases 6-7
+are pending.
 
 ## Phase 0 decisions and open risks
 
@@ -36,17 +37,16 @@ passed its gate and awaits approval. Phases 4-7 are pending.
   The [API contract](API_CONTRACT.md) and [flow](APPLICATION_FLOW.md) define retries.
 - Measure warm p95 for new inserts separately from repeat requests. Run integration
   checks with isolated native PostgreSQL. No cloud test database.
-- The workspace has no Git metadata. Source revision tracking and remote CI need a
-  repository before release. No repository or remote was created during review.
-- PostgreSQL is installed outside PATH. A dedicated test database, connection and
-  migrations remain unverified. Confirm isolation in Phase 4.
+- The workspace had no Git metadata during Phase 0. GitHub now holds the source
+  baseline. Remote CI verification belongs to Phase 6.
+- PostgreSQL was installed outside PATH during Phase 0. The Phase 4 evidence
+  records the dedicated test database, connection and migration checks.
 - Phase 1 validated data and gap coverage. Phase 3 measured the bundle size.
   Verify current hosting limits in Phase 7.
 
 ## Open questions for the phase gate
 
-The serving bundle is ready for Phase 4 review. A dedicated database and API
-feature parity remain to be verified there. The source repository is
+The source repository is
 [AshrafAbid078/BikeFlow on GitHub](https://github.com/AshrafAbid078/BikeFlow).
 Confirm which deployment resources are authorized before publishing the demo.
 
@@ -116,8 +116,8 @@ hours in one holiday month.
   [split comparison](artifacts/reports/plots/split-comparison.png).
 - The [manifest](artifacts/model/manifest.json) identifies bundle
   `bf-v1-7919e7570637`. The compressed champion is 683,548 bytes and the 18
-  hashed payload files total 3,336,138 bytes. The workspace lacks Git metadata,
-  so the manifest records a null revision and source file checksums.
+  hashed payload files total 3,336,138 bytes. The workspace lacked Git metadata
+  when the manifest recorded a null revision and source file checksums.
 - TreeSHAP checked all 1,361 eligible validation hours for the refitted model.
   The maximum numerical adjustment was 0.0006949008 rentals/hour. The new
   [explanation field](API_CONTRACT.md) keeps that difference separate from
@@ -137,7 +137,7 @@ executed all seven code cells on Windows. The chart rendered and the leakage
 check passed. A second notebook run in a temporary directory verified that
 changing the Ridge alpha and plotted model updates the score table and chart.
 The original notebook, frozen selection, manifest and all 18 bundle payloads
-matched their recorded checksums. Phase 4 remains pending.
+matched their recorded checksums.
 
 ## Evidence log
 
@@ -180,8 +180,8 @@ matched their recorded checksums. Phase 4 remains pending.
 
 ## 2026-12-30 Windows workstation verification
 
-The workspace is at the Phase 3 approval gate. This pass restored the local
-development environment and checked the saved release. Phase 4 is pending.
+At the Phase 3 approval gate, this pass restored the local development
+environment and checked the saved release before Phase 4 began.
 
 | Check | Observed result |
 |---|---|
@@ -200,3 +200,98 @@ verified bundle. The full API gate also covers every route, migrations,
 concurrent duplicate writes, recovery, explicit actual lookup and offline/API
 parity. This workstation has no WSL installation. The pass covered Windows, with POSIX setup,
 browser checks, latency, CI and deployment verification due in later phases.
+
+## Phase 4 API and database gate
+
+The API serves the verified `bf-v1-7919e7570637` release through the ten contract
+paths. Alembic revision `0001_replay` creates the model and forecast tables. One
+unique key enforces a single forecast per model version and target hour. Actuals
+are returned by explicit lookup against the verified dataset. The backend lock
+is separate from `uv.lock` so the frozen training source and dependency hashes
+remain reproducible.
+
+### Evidence on 2026-12-30
+
+| Command or check | Observed result |
+|---|---|
+| `uv pip compile backend/requirements.in --python-version 3.12 --universal --generate-hashes -o backend/requirements.txt` | Locked the backend dependencies separately. Verified FastAPI 0.170.3, SQLAlchemy 2.0.59, Alembic 1.20.1, Psycopg 3.3.11, Pydantic 2.14.4 and Uvicorn 0.58.0 under Python 3.12.10. |
+| `uv run --locked --with-requirements requirements-shap.txt --with-requirements backend/requirements.txt python -m scripts.test_backend --pg-bin $pgBin -- --tb=short` | **139 passed** in 29.64 s on Windows and native PostgreSQL 16.16. The runner created and removed a dedicated loopback cluster. The suite checked migration from empty, repeat upgrade, schema constraints, all endpoint paths and documented error codes, history filters and ordering, concurrent creation, retries, cross-version snapshots, rollback, explicit actuals, archived diagnostics, CORS, the rolling rate limit and unexpected-error envelopes. |
+| Offline/API parity in `backend/tests/test_api.py` | Saved the offline batch vectors to a temporary JSON reference and compared them with the actual pre-transform inputs for first, middle, last and near-gap eligible hours. Feature order, dtypes, categorical values and missingness agreed. Finite inputs, explanations and API predictions matched within the specified tolerances. The predicted quantities were checked against the existing December report. |
+| Recovery in `backend/tests/test_api.py` and `backend/tests/test_recovery.py` | Tested eight temporary bundle and data faults before deserialization, model version and dataset mismatches, stale migration revision, a failed local explanation, and native PostgreSQL stop/start while the API was live. Liveness remained up and the affected requests recovered after restoration. |
+| `uv run --locked --with-requirements requirements-shap.txt --with-requirements backend/requirements.txt python -m backend.app.migrate --test` with `TEST_DATABASE_URL` unset | Exited with code 1 before connecting. The suite rejected nonlocal, malformed and ambiguous URLs and equivalent application database aliases. The integration fixture checked that the connected role had no elevated privileges or access to other databases before applying migrations. |
+| Clean Windows source snapshot, `uv sync --locked --python 3.12.10`, `python -m scripts.prepare_data`, `python -m scripts.final_evaluation verify`, and the native runner filtered to `uvicorn_loopback_forecast_round_trip` | Started without `.venv` or `data/raw/hour.csv`. The new download reproduced the saved audit, the bundle verified, and a live loopback API completed a create, detail, explicit actual and history round trip. |
+| `uv lock --check`, bundle verification with both dependency layers, and independent SHA-256 and source scan | The root lock verified. All 18 payload and 17 recorded source hashes matched. Verified link targets and scanned authored files for credential patterns, container files and unfinished backend placeholders. Test data alterations are confined to disposable fixtures. |
+| `ruff check --isolated --no-cache backend scripts/test_backend.py`, `ruff format --isolated --no-cache --check backend scripts/test_backend.py`, `ruff check --isolated --no-cache --select F,E4,E7,E9 ml scripts tests backend`, and `git diff --check` | All passed. The backend format check covered 18 Python files. The broader legacy Ruff findings are recorded in the workstation verification. |
+
+The first integration run exposed a `VARCHAR` binding in the test-only forecast
+row counter. A focused `-k 'concurrent_creation or failed_snapshot'` run reproduced
+it. Binding a Python `datetime` fixed the counter without changing the API or
+weakening the assertions. Starlette's test client emitted an `httpx` deprecation
+warning, which was resolved by locking `httpx2` in the backend layer.
+The focused `-k native_database_outage` run reproduced a Windows launcher parent
+PID mismatch. The runner now verifies a private marker in its temporary cluster
+directory before the outage test stops PostgreSQL. During final review,
+`-k runtime_readiness_failure` reproduced an API request succeeding after a probe
+detected a version collision. A failed readiness check now clears registration
+state. The final suite passed all three regression checks.
+
+### Acceptance and deferred work
+
+- A1 and A3 retained their passing evidence through the full ML suite and bundle
+  verification. A2 passed through HTTP and native persistence for the same version.
+- A4 API values were traced to observed data, persisted snapshots and saved
+  reports. Page-level tracing remains in Phase 5.
+- A6 backend tests, lint, formatting and migrations passed. Application type
+  checks, browser smoke, frontend build and remote CI await the frontend and
+  integration phases.
+- A8 Windows clean setup and forecast round trip passed. POSIX backend setup
+  remains for Phase 6. This workstation did not have a native Linux environment.
+- A9 passed for uniqueness, persisted history and explicit actual lookup. The
+  tab-local reveal, navigation and reload checks require the Phase 5 frontend.
+- A5 browser layout and accessibility, A7 warm p95, and deployment were outside
+  the Phase 4 gate. No hosted services or remote CI jobs were used for this gate.
+
+## Phase 5 frontend gate
+
+The Next.js App Router frontend implements Overview, Forecast, Analytics,
+Model Performance, Explainability, History and About. All seven render real
+data from the typed API client. The saved forecast ID supports direct links and
+reloads. Actual responses enter tab memory only after an explicit Reveal action.
+History and Forecast share that state during client navigation.
+
+### Evidence on 2026-12-30
+
+| Command or check | Observed result |
+|---|---|
+| `npm.cmd ci` and `npm.cmd run typecheck` in a clean frontend directory | The checked-in lock installed with Node.js 24.19.0 and npm 12.0.2. npm reported zero vulnerabilities in its audit and warned that the pinned ESLint 9 release is no longer supported. Strict TypeScript passed. Frontend versions are Next.js 16.5.3, React 19.3.1, Tailwind CSS 4.3.5, Recharts 3.11.3 and TypeScript 5.9.3. |
+| `npm.cmd run lint`, `npm.cmd run typecheck`, and `npm.cmd run build` from `frontend/` with the test API URL | All passed. Next prerendered all seven app routes. The production bundle used the local API on port 8010 and was served with `node.exe node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3010`. |
+| `NativePostgres.prepare`, guarded `upgrade(..., test=True)` and `uvicorn backend.app.main:app --host 127.0.0.1 --port 8010 --no-access-log --no-proxy-headers` | The API reported ready on native PostgreSQL 16.16 in a disposable loopback cluster. Browser interaction used that cluster and the verified frozen release. |
+| Playwright MCP browser launch and browser cases | The configured Chrome channel failed because Chrome was absent. `npx.cmd --yes playwright install chrome` then failed when its Windows installer could not remove a path written with the short account name. The same `@playwright/mcp` 0.0.88 package ran over stdio with `--browser msedge --headless --isolated`, using the already installed Edge. The temporary harness ran `node.exe mcp.mjs layouts.js`, `keyboard-routes.js`, `journey-new.js` and `interactions.js` against the same production frontend. |
+| Layout captures and scroll measurements | Saved [14 named PNGs](artifacts/ui/phase5), one per route at 360 and 1440 CSS px. The document never exceeded these widths. Resizing across 767, 768, 1023 and 1024 px kept page overflow at zero after chart containment was added. The intended table and heatmap scroll regions remained usable. |
+| Keyboard, touch and contrast checks | Keyboard navigation reached each route at both widths and moved focus to its single heading. Verified skip link, drawer focus wrapping and Escape restoration, chart and heatmap arrow keys, Escape dismissal, keyboard data tables and reduced motion. A touch-capable 360 px context exposed the same heatmap value and sample count. Axe 4.14.1 flagged no A/AA violations on the final 14 route-width checks. Manual computed contrast checks covered its inconclusive chart labels and offscreen table cells. Minimum ratios were 7.58:1 for chart labels and heatmap headers and 16.48:1 for benchmark cells. |
+| Forecast, history and recovery | A real POST returned 201 for Dec 16, 2012 at 08:00. Its saved prediction `86.35304260253906` appeared as `86.35`, and the actual `88` appeared only after Reveal. The first actual request was deliberately aborted, then retry used the real API. Reveal survived client navigation to History and reset on reload and in a new tab. No actual request preceded Reveal. A Los Angeles browser timezone still showed the dataset-local `08:00`. Also exercised empty History and Analytics states, delayed loading and retry, stale eligible responses, `Retry-After`, and unavailable archived diagnostics with the local explanation preserved. |
+| UI value trace | Overview matched the API's 3,292,679 total rentals and 17,379 observed hours. Monday at 00:00 used 105 observations and mean `34.00952380952381` rentals/hour, displayed as `34.01`. XGBoost remained the validation champion on both model tabs, and the December MAE `20.43203589593135` displayed as `20.43`. Saved forecast values matched the POST and explicit actual endpoints. |
+| Backend regression and repository scan | The Phase 4 native runner passed all 139 ML and API tests again. The frontend sources were scanned for credential patterns, generated files and unfinished placeholders. All 18 frozen artifact payload hashes and 17 recorded source hashes matched, and all 14 PNGs decoded at the recorded CSS widths. |
+
+Initial lint rejected an unnamed Recharts marker callback. Type checking
+required binding the nullable benchmark value before formatting it. The first
+browser audit found invalid definition-list markup and an unnamed-role legend.
+An isolated keyboard probe reproduced Edge moving focus to the document body
+after the final drawer link. The fix wraps focus within the dialog. A resize
+probe reproduced a one-frame delay between the sidebar breakpoint and Recharts
+resizing. The chart container now clips that intermediate width. Final lint,
+build and browser checks passed after these corrections.
+
+### Acceptance and deferred work
+
+- A4 passed for the displayed dataset KPIs, chart values, champion, benchmark
+  score and saved forecast checked against their API and artifact sources.
+- A5 passed for all seven routes in Playwright MCP on Edge at 360 and 1440 px.
+  Chrome itself was unavailable on this workstation. No separate screen reader
+  session was run. Chart access was checked with keyboard, touch and data tables.
+- A6 lint, strict typing, frontend build and backend regression passed locally.
+  The repeatable CI browser smoke workflow and remote run remain in Phase 6.
+- A9 passed for explicit actual requests, tab-local reveal during navigation,
+  reload and separate tabs, and persisted forecast lookup.
+- Warm local latency, POSIX setup verification and remote CI were outside the
+  Phase 5 gate and remain in Phase 6. Hosting and deployment remain in Phase 7.

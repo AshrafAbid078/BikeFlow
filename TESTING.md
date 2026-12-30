@@ -71,6 +71,11 @@ Never fall back to `DATABASE_URL`. Validate this guard before migrations or writ
 Use isolated transactions or a fresh per-job database for concurrent commits.
 Never reset a developer database or use a cloud database for tests.
 
+Run the Phase 4 suite with the [native test runner](README.md#guarded-integration-tests).
+The runner uses temporary credentials and stops its cluster on exit. It runs the ML
+tests and backend integration tests together. It also verifies a forecast round trip
+over actual loopback HTTP and exercises database process recovery.
+
 - Apply all migrations to an empty test database, check current revision and repeat
   upgrade without schema changes. Verify required indexes and the unique constraint.
 - Exercise every route in [API contract](API_CONTRACT.md), each error code, filter

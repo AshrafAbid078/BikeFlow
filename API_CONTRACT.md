@@ -10,6 +10,9 @@ dataset results. [Architecture](system-arch.md) defines persistence and startup.
   unless specified. Keys are required unless marked optional. `T?` means nullable,
   `T[]` an array and `int` an integer. Reject unknown or repeated parameters and
   unknown body fields. Use JSON numbers for numeric fields. Never emit NaN or Infinity.
+- Forecast creation requires a UTF-8 `application/json` object with no repeated keys.
+  Query strings and forecast request bodies have a 4 KiB limit. Malformed or oversized
+  requests receive `INVALID_REQUEST`.
 - `Date` is a valid YYYY-MM-DD. `Hour` is exactly YYYY-MM-DDTHH:00:00 with no offset.
   Preserve the dataset-local clock. `Instant` is an ISO 8601 UTC timestamp ending in Z.
   `issued_at` is the simulated local time at the start of the target hour, equal to

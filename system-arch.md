@@ -44,7 +44,9 @@ flowchart LR
   No reveal flag or target actual in forecast rows. Keep the dataset checksum fixed
   across versions sharing a history database. Reject a mismatched dataset at startup.
 - Preserve old snapshots. A retired model's diagnostics require its own verified
-  reports. Never substitute the active model's reports for historical ones.
+  reports. A retired release can be archived as `ARTIFACT_DIR/archive/<version>/`
+  with the same bundle layout. The archive's manifest and metrics must agree with
+  the registered version. Never substitute the active model's reports for historical ones.
 
 ## Startup and recovery
 
@@ -71,11 +73,13 @@ flowchart LR
 
 Use an explicit CORS allowlist, bounded requests, per-IP POST limits, structured logs
 without secrets, personal identifiers or request bodies, and safe error messages.
+The local server uses the connection's peer address. The deployment gate must verify
+which proxy addresses are trusted before forwarded client addresses are accepted.
 Do not expose database configuration to client bundles. Do not cache forecast or
 actual responses in shared caches.
 
 Plan native Python hosting on Render with
-`uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT`, liveness at `/health`,
+`uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT --no-access-log`, liveness at `/health`,
 and a separate readiness check. Run migrations explicitly before accepting traffic.
 Use Vercel root `frontend/` and Neon over SSL. Check current provider documentation,
 artifact sizes and plan limits in Phase 7. Obtain approval before cloud changes.

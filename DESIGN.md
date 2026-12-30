@@ -55,6 +55,7 @@ context. Display empty bins as gaps, with a distinct “No observations” patte
 heatmap. Use light-to-dark teal bins with a labeled legend and a text or table equivalent.
 Indicate normalized weather values explicitly. Reset restores the entire source period.
 Filters update all analytics panels together. Do not display stale results as current.
+Analytics and History apply draft filters together when the visitor submits the form.
 
 ### Forecast and History
 
@@ -84,6 +85,8 @@ active global importance and a link to Forecast. State the global reference peri
 that it describes the refitted champion. Use a zero-centered signed bar chart locally.
 Show base, contributions, any numerical rounding adjustment, raw prediction, any
 clipping adjustment and final forecast.
+The contribution charts show up to eight features and their data tables include all
+saved contributions. Saved forecasts outside the newest 25 are reachable from History.
 Disclose display rounding and that attribution does not imply causation. Never show
 another version's importance as a fallback.
 

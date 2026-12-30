@@ -36,7 +36,8 @@ sequenceDiagram
 - Fetch eligibility on date change. Clear stale selections, prediction and error.
   Ignore late responses for previous selections. Never select an unavailable hour.
 - Disable Run while pending. Retries for the same version and hour return the same
-  forecast ID. A model version change creates a distinct result.
+  forecast ID. A model version change creates a distinct result. The saved ID in
+  `/forecast?forecast_id={id}` lets the page reopen the persisted forecast on reload.
 - In Forecast and History, reveal is an explicit visitor action on a saved ID. Keep a
   set of successfully revealed IDs in tab memory across client-side navigation.
   Do not persist it in the DB, URL, cookies or browser storage. Reloading or opening
